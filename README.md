@@ -2,7 +2,7 @@
 
 > Simulador interactivo de exámenes tipo test desarrollado como **Progressive Web App (PWA)** para el entrenamiento en **Redes, Sistemas Linux/Windows, Ciberseguridad y Cloud/Automatización (ASIR)**.
 
-**Demo Interactiva (GitHub Pages):** https://wasabijc-cmd.github.io/cyberlab-asir-exam-simulator-pwa/
+**Demo Interactiva (GitHub Pages):** https://carlosmacia-asir.github.io/cyberlab-asir-exam-simulator-pwa/
 
 > **Contexto del proyecto:** Esta aplicación estuvo enfocada originalmente en una **empresa de formación y servicios de seguridad privada**, diseñada para ayudar a sus alumnos a preparar exámenes oficiales. Para este repositorio público de portfolio, se ha **adaptado el contenido eliminando por completo marcas, datos internos, credenciales y el temario privado de la empresa**, sustituyéndolo por un banco de preguntas de ejemplo orientado a **ASIR (Sistemas, Redes y Ciberseguridad)** y activando el modo de simulación local.
 
