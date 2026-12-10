@@ -1,5 +1,5 @@
 {
-  "juridica": [
+  "networking": [
     {
       "q": "¿En qué capa del modelo OSI opera un router principalmente?",
       "q_en": "At which layer of the OSI model does a router primarily operate?",
@@ -111,7 +111,7 @@
       "exp_en": "The ss (Socket Statistics) command replaces legacy netstat to inspect TCP/UDP sockets."
     }
   ],
-  "socioprofesional": [
+  "systems": [
     {
       "q": "¿Qué comando en Linux muestra los permisos de archivos y carpetas en formato largo?",
       "q_en": "Which Linux command displays file and directory permissions in long format?",
@@ -223,7 +223,7 @@
       "exp_en": "/etc/fstab maps block devices/UUIDs to mount points, filesystem types, and boot options."
     }
   ],
-  "tecnicoprofesional": [
+  "cybersec": [
     {
       "q": "¿Cuáles son los tres pilares fundamentales de la tríada de la seguridad de la información (CIA)?",
       "q_en": "What are the three core pillars of the information security CIA triad?",
@@ -335,7 +335,7 @@
       "exp_en": "robots.txt provides crawler directives for bots, though it is never a substitute for real access control."
     }
   ],
-  "instrumental": [
+  "cloud": [
     {
       "q": "¿Qué dos archivos son esenciales para que una web funcione como PWA instalable y con caché offline?",
       "q_en": "Which two files are essential for a web app to work as an installable offline PWA?",

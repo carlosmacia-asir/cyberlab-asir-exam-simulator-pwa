@@ -1297,16 +1297,16 @@ body:not(.body-login) .main-panel .main-header .header-divider {
 }
 
 /* Module themed backgrounds */
-.area-juridica .card-icon-banner {
+.area-networking .card-icon-banner {
     background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
 }
-.area-socioprofesional .card-icon-banner {
+.area-systems .card-icon-banner {
     background: linear-gradient(135deg, #312e81 0%, #3730a3 100%);
 }
-.area-tecnicoprofesional .card-icon-banner {
+.area-cybersec .card-icon-banner {
     background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
 }
-.area-instrumental .card-icon-banner {
+.area-cloud .card-icon-banner {
     background: linear-gradient(135deg, #881337 0%, #701a75 100%);
 }
 

@@ -518,13 +518,13 @@
                     <!-- Grid of modules -->
                     <div class="modules-grid-layout">
                         <!-- Area 1: Networking -->
-                        <div class="module-desktop-card area-juridica" onclick="selectArea('juridica')">
+                        <div class="module-desktop-card area-networking" onclick="selectArea('networking')">
                             <div class="card-icon-banner">
                                 <i class="fa-solid fa-network-wired"></i>
                             </div>
                             <div class="card-body">
-                                <h4 class="lbl-translation" data-key="lbl-mod-juridica">Redes y Protocolos</h4>
-                                <p class="lbl-translation" data-key="lbl-mod-juridica-desc">Modelo OSI, TCP/IP, subnetting, DNS, DHCP, VLANs y HTTP.</p>
+                                <h4 class="lbl-translation" data-key="lbl-mod-networking">Redes y Protocolos</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-networking-desc">Modelo OSI, TCP/IP, subnetting, DNS, DHCP, VLANs y HTTP.</p>
                                 <div class="card-footer">
                                     <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
                                     <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
@@ -533,13 +533,13 @@
                         </div>
 
                         <!-- Area 2: Operating Systems -->
-                        <div class="module-desktop-card area-socioprofesional" onclick="selectArea('socioprofesional')">
+                        <div class="module-desktop-card area-systems" onclick="selectArea('systems')">
                             <div class="card-icon-banner">
                                 <i class="fa-solid fa-terminal"></i>
                             </div>
                             <div class="card-body">
-                                <h4 class="lbl-translation" data-key="lbl-mod-socioprof">Sistemas Linux &amp; Windows</h4>
-                                <p class="lbl-translation" data-key="lbl-mod-socioprof-desc">Permisos, systemd, cron, PowerShell, Active Directory y fstab.</p>
+                                <h4 class="lbl-translation" data-key="lbl-mod-systems">Sistemas Linux &amp; Windows</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-systems-desc">Permisos, systemd, cron, PowerShell, Active Directory y fstab.</p>
                                 <div class="card-footer">
                                     <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
                                     <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
@@ -548,13 +548,13 @@
                         </div>
 
                         <!-- Area 3: Cybersecurity -->
-                        <div class="module-desktop-card area-tecnicoprofesional" onclick="selectArea('tecnicoprofesional')">
+                        <div class="module-desktop-card area-cybersec" onclick="selectArea('cybersec')">
                             <div class="card-icon-banner">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
                             <div class="card-body">
-                                <h4 class="lbl-translation" data-key="lbl-mod-tecnicoprof">Ciberseguridad</h4>
-                                <p class="lbl-translation" data-key="lbl-mod-tecnicoprof-desc">Tríada CIA, mínimo privilegio, XSS, MFA, SSH, DMZ y reglas RBAC.</p>
+                                <h4 class="lbl-translation" data-key="lbl-mod-cybersec">Ciberseguridad</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-cybersec-desc">Tríada CIA, mínimo privilegio, XSS, MFA, SSH, DMZ y reglas RBAC.</p>
                                 <div class="card-footer">
                                     <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
                                     <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
@@ -563,13 +563,13 @@
                         </div>
 
                         <!-- Area 4: Cloud & Automation -->
-                        <div class="module-desktop-card area-instrumental" onclick="selectArea('instrumental')">
+                        <div class="module-desktop-card area-cloud" onclick="selectArea('cloud')">
                             <div class="card-icon-banner">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
                             </div>
                             <div class="card-body">
-                                <h4 class="lbl-translation" data-key="lbl-mod-instrumental">Cloud, Web y Automatización</h4>
-                                <p class="lbl-translation" data-key="lbl-mod-instrumental-desc">PWA, Service Workers, Netlify, Firebase, Git y scripts Node.js.</p>
+                                <h4 class="lbl-translation" data-key="lbl-mod-cloud">Cloud, Web y Automatización</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-cloud-desc">PWA, Service Workers, Netlify, Firebase, Git y scripts Node.js.</p>
                                 <div class="card-footer">
                                     <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
                                     <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
@@ -1066,7 +1066,7 @@
                                 <div class="specialty-challenge">
                                     <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec1-challenge">Alcanzar Nivel 2 y aprobar el Test 1 de Redes con nota &ge; 8.0.</span>
                                 </div>
-                                <a href="#" onclick="selectArea('juridica'); return false;" class="btn-info-course">
+                                <a href="#" onclick="selectArea('networking'); return false;" class="btn-info-course">
                                     <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
                                 </a>
                             </div>
@@ -1082,7 +1082,7 @@
                                 <div class="specialty-challenge">
                                     <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec2-challenge">Alcanzar Nivel 3 y aprobar el Test 2 de Sistemas con nota &ge; 8.0.</span>
                                 </div>
-                                <a href="#" onclick="selectArea('socioprofesional'); return false;" class="btn-info-course">
+                                <a href="#" onclick="selectArea('systems'); return false;" class="btn-info-course">
                                     <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
                                 </a>
                             </div>
@@ -1098,7 +1098,7 @@
                                 <div class="specialty-challenge">
                                     <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec3-challenge">Alcanzar Nivel 4 y aprobar el Test 3 de Ciberseguridad con nota &ge; 8.0.</span>
                                 </div>
-                                <a href="#" onclick="selectArea('tecnicoprofesional'); return false;" class="btn-info-course">
+                                <a href="#" onclick="selectArea('cybersec'); return false;" class="btn-info-course">
                                     <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
                                 </a>
                             </div>
@@ -1114,7 +1114,7 @@
                                 <div class="specialty-challenge">
                                     <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec4-challenge">Alcanzar Nivel 5 y aprobar el Test 4 (Simulacro) de cualquier área con nota &ge; 8.0.</span>
                                 </div>
-                                <a href="#" onclick="selectArea('instrumental'); return false;" class="btn-info-course">
+                                <a href="#" onclick="selectArea('cloud'); return false;" class="btn-info-course">
                                     <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
                                 </a>
                             </div>

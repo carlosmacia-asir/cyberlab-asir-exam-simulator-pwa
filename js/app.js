@@ -44,10 +44,10 @@ let state = {
     lastActiveDate: "",
     missionsList: [
         { id: 1, desc: "Superar 1 test de cualquier módulo con nota de 5.0 o superior.", desc_en: "Pass 1 test from any module with a grade of 5.0 or higher.", check: (score, area, correct, incorrect) => score >= 5.0 },
-        { id: 2, desc: "Completar un test de Redes y Protocolos con nota de 6.0 o superior.", desc_en: "Complete a Networking & Protocols test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "juridica" && score >= 6.0 },
-        { id: 3, desc: "Completar un test de Sistemas Linux & Windows con nota de 6.0 o superior.", desc_en: "Complete a Linux & Windows Systems test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "socioprofesional" && score >= 6.0 },
-        { id: 4, desc: "Completar un test de Ciberseguridad con nota de 6.0 o superior.", desc_en: "Complete a Cybersecurity test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "tecnicoprofesional" && score >= 6.0 },
-        { id: 5, desc: "Completar un test de Cloud y Automatización con nota de 6.0 o superior.", desc_en: "Complete a Cloud & Automation test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "instrumental" && score >= 6.0 },
+        { id: 2, desc: "Completar un test de Redes y Protocolos con nota de 6.0 o superior.", desc_en: "Complete a Networking & Protocols test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "networking" && score >= 6.0 },
+        { id: 3, desc: "Completar un test de Sistemas Linux & Windows con nota de 6.0 o superior.", desc_en: "Complete a Linux & Windows Systems test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "systems" && score >= 6.0 },
+        { id: 4, desc: "Completar un test de Ciberseguridad con nota de 6.0 o superior.", desc_en: "Complete a Cybersecurity test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "cybersec" && score >= 6.0 },
+        { id: 5, desc: "Completar un test de Cloud y Automatización con nota de 6.0 o superior.", desc_en: "Complete a Cloud & Automation test with a grade of 6.0 or higher.", check: (score, area, correct, incorrect) => area === "cloud" && score >= 6.0 },
         { id: 6, desc: "Responder al menos 7 preguntas correctamente en un solo test.", desc_en: "Answer at least 7 questions correctly in a single test.", check: (score, area, correct, incorrect) => correct >= 7 },
         { id: 7, desc: "Lograr una nota excelente de 8.0 o superior en cualquier test.", desc_en: "Achieve an excellent grade of 8.0 or higher in any test.", check: (score, area, correct, incorrect) => score >= 8.0 },
         { id: 8, desc: "Completar un test con menos de 2 respuestas incorrectas.", desc_en: "Complete a test with fewer than 2 incorrect answers.", check: (score, area, correct, incorrect) => incorrect < 2 },
@@ -56,7 +56,7 @@ let state = {
     ],
     
     // Test states
-    activeArea: "juridica",
+    activeArea: "networking",
     activeTestId: 1,
     questionsDatabase: null,
     activeQuestions: [],
@@ -90,7 +90,7 @@ const i18n = {
         "lbl-help-card-admin-guide": "Añadir Tests (Admin)",
         "lbl-help-tap-view": "Pulsar para ver",
         "lbl-faq-admin-q1": "Guía Técnica: Cómo ampliar el banco de preguntas con Node.js",
-        "lbl-faq-admin-a1": "<p>La base de datos de preguntas se genera automáticamente a partir de <code>scripts/concepts.json</code> mediante el compilador <code>scripts/generate_demo_questions.js</code>:</p><ol style=\"padding-left: 16px; margin: 12px 0;\"><li style=\"margin-bottom: 8px;\"><strong>Añadir conceptos en JSON:</strong> Edita <code>scripts/concepts.json</code> en el bloque del módulo correspondiente (<code>juridica</code>, <code>socioprofesional</code>, <code>tecnicoprofesional</code>, <code>instrumental</code>) con los campos <code>q</code>, <code>q_en</code>, opciones <code>a-d</code>, <code>correct</code> y explicación bilingüe.</li><li style=\"margin-bottom: 8px;\"><strong>Compilar la base de datos:</strong> Ejecuta en terminal:<br><code style=\"background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #fbbf24; display: inline-block; margin-top: 4px;\">npm run build:questions</code><br>Esto validará el esquema y regenerará <code>data/preguntas.json</code>.</li><li style=\"margin-bottom: 8px;\"><strong>Service Worker:</strong> Incrementa <code>CACHE_NAME</code> en <code>sw.js</code> cuando despliegues cambios importantes.</li></ol>",
+        "lbl-faq-admin-a1": "<p>La base de datos de preguntas se genera automáticamente a partir de <code>scripts/concepts.json</code> mediante el compilador <code>scripts/generate_demo_questions.js</code>:</p><ol style=\"padding-left: 16px; margin: 12px 0;\"><li style=\"margin-bottom: 8px;\"><strong>Añadir conceptos en JSON:</strong> Edita <code>scripts/concepts.json</code> en el bloque del módulo correspondiente (<code>networking</code>, <code>systems</code>, <code>cybersec</code>, <code>cloud</code>) con los campos <code>q</code>, <code>q_en</code>, opciones <code>a-d</code>, <code>correct</code> y explicación bilingüe.</li><li style=\"margin-bottom: 8px;\"><strong>Compilar la base de datos:</strong> Ejecuta en terminal:<br><code style=\"background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #fbbf24; display: inline-block; margin-top: 4px;\">npm run build:questions</code><br>Esto validará el esquema y regenerará <code>data/preguntas.json</code>.</li><li style=\"margin-bottom: 8px;\"><strong>Service Worker:</strong> Incrementa <code>CACHE_NAME</code> en <code>sw.js</code> cuando despliegues cambios importantes.</li></ol>",
         "lbl-faq-install-q1": "¿Cómo instalo esta aplicación en mi dispositivo?",
         "lbl-faq-install-a1": "Puedes instalar esta plataforma como una app nativa (PWA) de la siguiente manera:<br><br><strong>💻 En Ordenador (Chrome/Edge/Brave):</strong> Haz clic en el icono de instalar en la parte derecha de la barra de direcciones superior y pulsa <em>Instalar</em>.<br><br><strong>📱 En Android (Chrome):</strong> Abre el menú de <em>tres puntos</em> arriba a la derecha y selecciona <em>\"Instalar aplicación\"</em>.<br><br><strong>🍎 En iPhone/iPad (Safari):</strong> Pulsa <em>Compartir</em> y selecciona <em>\"Añadir a la pantalla de inicio\"</em>.",
         "lbl-faq-install-q2": "¿Cómo forzar la actualización o limpiar la caché si hay cambios?",
@@ -160,14 +160,14 @@ const i18n = {
         
         "lbl-areas-title": "MÓDULOS DE ENTRENAMIENTO ASIR",
         "lbl-areas-subtitle": "Tests aislados por área técnica y modo examen",
-        "lbl-mod-juridica": "Redes y Protocolos",
-        "lbl-mod-juridica-desc": "Modelo OSI, TCP/IP, subnetting, DNS, DHCP, VLANs y HTTP.",
-        "lbl-mod-socioprof": "Sistemas Linux & Windows",
-        "lbl-mod-socioprof-desc": "Permisos, systemd, cron, PowerShell, Active Directory y fstab.",
-        "lbl-mod-tecnicoprof": "Ciberseguridad",
-        "lbl-mod-tecnicoprof-desc": "Tríada CIA, mínimo privilegio, XSS, MFA, SSH, DMZ y reglas RBAC.",
-        "lbl-mod-instrumental": "Cloud, Web y Automatización",
-        "lbl-mod-instrumental-desc": "PWA, Service Workers, Netlify, Firebase, Git y scripts Node.js.",
+        "lbl-mod-networking": "Redes y Protocolos",
+        "lbl-mod-networking-desc": "Modelo OSI, TCP/IP, subnetting, DNS, DHCP, VLANs y HTTP.",
+        "lbl-mod-systems": "Sistemas Linux & Windows",
+        "lbl-mod-systems-desc": "Permisos, systemd, cron, PowerShell, Active Directory y fstab.",
+        "lbl-mod-cybersec": "Ciberseguridad",
+        "lbl-mod-cybersec-desc": "Tríada CIA, mínimo privilegio, XSS, MFA, SSH, DMZ y reglas RBAC.",
+        "lbl-mod-cloud": "Cloud, Web y Automatización",
+        "lbl-mod-cloud-desc": "PWA, Service Workers, Netlify, Firebase, Git y scripts Node.js.",
         "lbl-mod-test-info": "4 Tests (10 c/u)",
         "lbl-mod-active": "Activo",
         
@@ -238,10 +238,10 @@ const i18n = {
         "lbl-unlocks-m3": "Nuevos desafíos técnicos disponibles en tu perfil.",
         "lbl-promo-btn": "CONTINUAR ENTRENAMIENTO",
         
-        "rank-alumno": "Junior SysAdmin",
-        "rank-vigilante": "Network Specialist",
-        "rank-inspector": "Security Analyst",
-        "rank-jefe": "Systems Architect",
+        "rank-junior": "Junior SysAdmin",
+        "rank-specialist": "Network Specialist",
+        "rank-analyst": "Security Analyst",
+        "rank-architect": "Systems Architect",
         
         "log-welcome": "Usuario {name} ingresó correctamente en el simulador.",
         "log-folder-access": "Acceso al módulo: **{area}**.",
@@ -329,7 +329,7 @@ const i18n = {
         "lbl-help-card-admin-guide": "Add Tests (Admin)",
         "lbl-help-tap-view": "Click to view",
         "lbl-faq-admin-q1": "Technical Guide: How to expand the question bank with Node.js",
-        "lbl-faq-admin-a1": "<p>The question database is generated automatically from <code>scripts/concepts.json</code> using the <code>scripts/generate_demo_questions.js</code> compiler:</p><ol style=\"padding-left: 16px; margin: 12px 0;\"><li style=\"margin-bottom: 8px;\"><strong>Add concepts in JSON:</strong> Edit <code>scripts/concepts.json</code> under the corresponding module key (<code>juridica</code>, <code>socioprofesional</code>, <code>tecnicoprofesional</code>, <code>instrumental</code>) with bilingual fields <code>q</code>, <code>q_en</code>, options <code>a-d</code>, <code>correct</code>, and explanations.</li><li style=\"margin-bottom: 8px;\"><strong>Compile the database:</strong> Run in terminal:<br><code style=\"background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #fbbf24; display: inline-block; margin-top: 4px;\">npm run build:questions</code><br>This validates the schema and rebuilds <code>data/preguntas.json</code>.</li><li style=\"margin-bottom: 8px;\"><strong>Service Worker:</strong> Bump <code>CACHE_NAME</code> in <code>sw.js</code> whenever deploying major updates.</li></ol>",
+        "lbl-faq-admin-a1": "<p>The question database is generated automatically from <code>scripts/concepts.json</code> using the <code>scripts/generate_demo_questions.js</code> compiler:</p><ol style=\"padding-left: 16px; margin: 12px 0;\"><li style=\"margin-bottom: 8px;\"><strong>Add concepts in JSON:</strong> Edit <code>scripts/concepts.json</code> under the corresponding module key (<code>networking</code>, <code>systems</code>, <code>cybersec</code>, <code>cloud</code>) with bilingual fields <code>q</code>, <code>q_en</code>, options <code>a-d</code>, <code>correct</code>, and explanations.</li><li style=\"margin-bottom: 8px;\"><strong>Compile the database:</strong> Run in terminal:<br><code style=\"background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #fbbf24; display: inline-block; margin-top: 4px;\">npm run build:questions</code><br>This validates the schema and rebuilds <code>data/preguntas.json</code>.</li><li style=\"margin-bottom: 8px;\"><strong>Service Worker:</strong> Bump <code>CACHE_NAME</code> in <code>sw.js</code> whenever deploying major updates.</li></ol>",
         "lbl-faq-install-q1": "How do I install this app on my device?",
         "lbl-faq-install-a1": "You can install this platform as a native app (PWA) as follows:<br><br><strong>💻 On Desktop (Chrome/Edge/Brave):</strong> Click the install icon on the right side of the address bar and click <em>Install</em>.<br><br><strong>📱 On Android (Chrome):</strong> Open the <em>three dots</em> menu and select <em>\"Install app\"</em>.<br><br><strong>🍎 On iPhone/iPad (Safari):</strong> Tap <em>Share</em> and choose <em>\"Add to Home Screen\"</em>.",
         "lbl-faq-install-q2": "How do I force updates or clear cache?",
@@ -399,14 +399,14 @@ const i18n = {
         
         "lbl-areas-title": "ASIR TRAINING MODULES",
         "lbl-areas-subtitle": "Isolated tests by technical subject and exam mode",
-        "lbl-mod-juridica": "Networking & Protocols",
-        "lbl-mod-juridica-desc": "OSI model, TCP/IP, subnetting, DNS, DHCP, VLANs, and HTTP.",
-        "lbl-mod-socioprof": "Linux & Windows Systems",
-        "lbl-mod-socioprof-desc": "Permissions, systemd, cron, PowerShell, Active Directory, and fstab.",
-        "lbl-mod-tecnicoprof": "Cybersecurity",
-        "lbl-mod-tecnicoprof-desc": "CIA triad, least privilege, XSS, MFA, SSH, DMZ, and RBAC rules.",
-        "lbl-mod-instrumental": "Cloud, Web & Automation",
-        "lbl-mod-instrumental-desc": "PWA, Service Workers, Netlify, Firebase, Git, and Node.js scripts.",
+        "lbl-mod-networking": "Networking & Protocols",
+        "lbl-mod-networking-desc": "OSI model, TCP/IP, subnetting, DNS, DHCP, VLANs, and HTTP.",
+        "lbl-mod-systems": "Linux & Windows Systems",
+        "lbl-mod-systems-desc": "Permissions, systemd, cron, PowerShell, Active Directory, and fstab.",
+        "lbl-mod-cybersec": "Cybersecurity",
+        "lbl-mod-cybersec-desc": "CIA triad, least privilege, XSS, MFA, SSH, DMZ, and RBAC rules.",
+        "lbl-mod-cloud": "Cloud, Web & Automation",
+        "lbl-mod-cloud-desc": "PWA, Service Workers, Netlify, Firebase, Git, and Node.js scripts.",
         "lbl-mod-test-info": "4 Tests (10 each)",
         "lbl-mod-active": "Active",
         
@@ -477,10 +477,10 @@ const i18n = {
         "lbl-unlocks-m3": "New technical challenges are now unlocked in your profile.",
         "lbl-promo-btn": "CONTINUE TRAINING",
         
-        "rank-alumno": "Junior SysAdmin",
-        "rank-vigilante": "Network Specialist",
-        "rank-inspector": "Security Analyst",
-        "rank-jefe": "Systems Architect",
+        "rank-junior": "Junior SysAdmin",
+        "rank-specialist": "Network Specialist",
+        "rank-analyst": "Security Analyst",
+        "rank-architect": "Systems Architect",
         
         "log-welcome": "User {name} logged in successfully.",
         "log-folder-access": "Accessed module: **{area}**.",
@@ -600,10 +600,10 @@ function setLanguage(lang) {
     
     if (state.activeArea) {
         const areaTitleKeys = {
-            juridica: "lbl-mod-juridica",
-            socioprofesional: "lbl-mod-socioprof",
-            tecnicoprofesional: "lbl-mod-tecnicoprof",
-            instrumental: "lbl-mod-instrumental"
+            networking: "lbl-mod-networking",
+            systems: "lbl-mod-systems",
+            cybersec: "lbl-mod-cybersec",
+            cloud: "lbl-mod-cloud"
         };
         const titleKey = areaTitleKeys[state.activeArea];
         const translatedTitle = i18n[lang][titleKey] || state.activeArea;
@@ -997,11 +997,11 @@ async function loadQuestionsDatabase() {
 }
 
 function initializeFallbackDatabase() {
-    const areas = ["juridica", "socioprofesional", "tecnicoprofesional", "instrumental"];
+    const areas = ["networking", "systems", "cybersec", "cloud"];
     state.questionsDatabase = {};
 
     const sampleQuestions = {
-        juridica: [
+        networking: [
             {
                 q: "¿En qué capa del modelo OSI opera un router principalmente?",
                 q_en: "At which layer of the OSI model does a router primarily operate?",
@@ -1014,7 +1014,7 @@ function initializeFallbackDatabase() {
                 exp_en: "Routers forward packets using logical IP addresses at Layer 3."
             }
         ],
-        socioprofesional: [
+        systems: [
             {
                 q: "¿Qué comando gestiona servicios en distribuciones Linux con systemd?",
                 q_en: "Which command manages services in systemd-based Linux distributions?",
@@ -1027,7 +1027,7 @@ function initializeFallbackDatabase() {
                 exp_en: "systemctl starts, stops, and enables systemd service units."
             }
         ],
-        tecnicoprofesional: [
+        cybersec: [
             {
                 q: "¿Cuáles son los pilares de la tríada CIA en ciberseguridad?",
                 q_en: "What are the three pillars of the cybersecurity CIA triad?",
@@ -1040,7 +1040,7 @@ function initializeFallbackDatabase() {
                 exp_en: "The CIA triad stands for Confidentiality, Integrity, and Availability."
             }
         ],
-        instrumental: [
+        cloud: [
             {
                 q: "¿Qué dos archivos habilitan una PWA instalable con soporte offline?",
                 q_en: "Which two files enable an installable offline PWA?",
@@ -1408,10 +1408,10 @@ function selectGalleryAvatar(el, avatarUrl) {
 // --- MAIN STATE UI SYNCHRONIZER ---
 function updateUIElements() {
     // Dynamic localized rank translation
-    const rankTranslationKey = (state.rank === "Junior SysAdmin") ? "rank-alumno" :
-                               (state.rank === "Network Specialist") ? "rank-vigilante" :
-                               (state.rank === "Security Analyst") ? "rank-inspector" :
-                               (state.rank === "Systems Architect") ? "rank-jefe" : "";
+    const rankTranslationKey = (state.rank === "Junior SysAdmin") ? "rank-junior" :
+                               (state.rank === "Network Specialist") ? "rank-specialist" :
+                               (state.rank === "Security Analyst") ? "rank-analyst" :
+                               (state.rank === "Systems Architect") ? "rank-architect" : "";
     const translatedRank = rankTranslationKey ? (i18n[state.language][rankTranslationKey] || state.rank) : state.rank;
     
     // Profile settings sync
@@ -1707,10 +1707,10 @@ function selectArea(areaKey) {
     state.activeArea = areaKey;
     
     const areaTitleKeys = {
-        juridica: "lbl-mod-juridica",
-        socioprofesional: "lbl-mod-socioprof",
-        tecnicoprofesional: "lbl-mod-tecnicoprof",
-        instrumental: "lbl-mod-instrumental"
+        networking: "lbl-mod-networking",
+        systems: "lbl-mod-systems",
+        cybersec: "lbl-mod-cybersec",
+        cloud: "lbl-mod-cloud"
     };
     const titleKey = areaTitleKeys[areaKey];
     const translatedTitle = i18n[state.language][titleKey] || areaKey;
@@ -1792,10 +1792,10 @@ function startActualQuiz(testId) {
     
     // Title headers updates
     const areaTitleKeys = {
-        juridica: "lbl-mod-juridica",
-        socioprofesional: "lbl-mod-socioprof",
-        tecnicoprofesional: "lbl-mod-tecnicoprof",
-        instrumental: "lbl-mod-instrumental"
+        networking: "lbl-mod-networking",
+        systems: "lbl-mod-systems",
+        cybersec: "lbl-mod-cybersec",
+        cloud: "lbl-mod-cloud"
     };
     const titleKey = areaTitleKeys[state.activeArea];
     const translatedTitle = i18n[state.language][titleKey] || state.activeArea;
@@ -2203,21 +2203,21 @@ function submitQuiz() {
         }
         
         // 1. networking: Area Jurídica, Test 1
-        if (state.activeArea === "juridica" && state.activeTestId === 1) {
+        if (state.activeArea === "networking" && state.activeTestId === 1) {
             if (state.specialties.networking !== "unlocked") {
                 state.specialties.networking = "unlocked";
                 unlockedAny = true;
             }
         }
-        // 2. sysadmin: Area Socioprofesional, Test 2
-        else if (state.activeArea === "socioprofesional" && state.activeTestId === 2) {
+        // 2. sysadmin: Area systems, Test 2
+        else if (state.activeArea === "systems" && state.activeTestId === 2) {
             if (state.specialties.sysadmin !== "unlocked") {
                 state.specialties.sysadmin = "unlocked";
                 unlockedAny = true;
             }
         }
         // 3. cybersec X: Area Técnicoprofesional, Test 3
-        else if (state.activeArea === "tecnicoprofesional" && state.activeTestId === 3) {
+        else if (state.activeArea === "cybersec" && state.activeTestId === 3) {
             if (state.specialties.cybersec !== "unlocked") {
                 state.specialties.cybersec = "unlocked";
                 unlockedAny = true;
@@ -2256,10 +2256,10 @@ function submitQuiz() {
     document.getElementById("results-net-value").textContent = netCorrect.toFixed(1);
     
     const areaTitleKeys = {
-        juridica: "lbl-mod-juridica",
-        socioprofesional: "lbl-mod-socioprof",
-        tecnicoprofesional: "lbl-mod-tecnicoprof",
-        instrumental: "lbl-mod-instrumental"
+        networking: "lbl-mod-networking",
+        systems: "lbl-mod-systems",
+        cybersec: "lbl-mod-cybersec",
+        cloud: "lbl-mod-cloud"
     };
     const titleKey = areaTitleKeys[state.activeArea];
     const translatedTitle = i18n[state.language][titleKey] || state.activeArea;
@@ -2434,10 +2434,10 @@ function startReviewMode() {
     
     // Header label update to reflect Review Mode
     const areaTitleKeys = {
-        juridica: "lbl-mod-juridica",
-        socioprofesional: "lbl-mod-socioprof",
-        tecnicoprofesional: "lbl-mod-tecnicoprof",
-        instrumental: "lbl-mod-instrumental"
+        networking: "lbl-mod-networking",
+        systems: "lbl-mod-systems",
+        cybersec: "lbl-mod-cybersec",
+        cloud: "lbl-mod-cloud"
     };
     const titleKey = areaTitleKeys[state.activeArea];
     const translatedTitle = i18n[state.language][titleKey] || state.activeArea;
@@ -3391,10 +3391,10 @@ function renderAdminStudentList() {
         const selfTag = isSelf ? `<span class="current-user-tag">(${state.language === 'es' ? 'Tú' : 'You'})</span>` : '';
         
         // Translate rank name
-        const rankTranslationKey = (stud.rank === "Junior SysAdmin") ? "rank-alumno" :
-                                   (stud.rank === "Network Specialist") ? "rank-vigilante" :
-                                   (stud.rank === "Security Analyst") ? "rank-inspector" :
-                                   (stud.rank === "Systems Architect") ? "rank-jefe" : "";
+        const rankTranslationKey = (stud.rank === "Junior SysAdmin") ? "rank-junior" :
+                                   (stud.rank === "Network Specialist") ? "rank-specialist" :
+                                   (stud.rank === "Security Analyst") ? "rank-analyst" :
+                                   (stud.rank === "Systems Architect") ? "rank-architect" : "";
         const translatedRank = rankTranslationKey ? (i18n[state.language][rankTranslationKey] || stud.rank) : stud.rank;
         
         tr.innerHTML = `
