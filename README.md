@@ -4,6 +4,8 @@
 
 **Demo Interactiva (GitHub Pages):** https://wasabijc-cmd.github.io/cyberlab-asir-exam-simulator-pwa/
 
+> **Contexto del proyecto:** Esta aplicación estuvo enfocada originalmente en una **empresa de formación y servicios de seguridad privada**, diseñada para ayudar a sus alumnos a preparar exámenes oficiales. Para este repositorio público de portfolio, se ha **adaptado el contenido eliminando por completo marcas, datos internos, credenciales y el temario privado de la empresa**, sustituyéndolo por un banco de preguntas de ejemplo orientado a **ASIR (Sistemas, Redes y Ciberseguridad)** y activando el modo de simulación local.
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
