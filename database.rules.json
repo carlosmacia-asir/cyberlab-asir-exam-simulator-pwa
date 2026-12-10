@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "students": {
+      "$uid": {
+        // Un estudiante solo puede leer y escribir su propio progreso
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "exams": {
+      // Exámenes legibles por cualquier usuario autenticado
+      ".read": "auth != null",
+      // Solo el administrador puede modificar la lista de exámenes
+      ".write": "auth != null && root.child('students').child(auth.uid).child('role').val() == 'admin'"
+    }
+  }
+}

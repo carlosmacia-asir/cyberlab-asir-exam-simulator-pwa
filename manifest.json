@@ -1,0 +1,17 @@
+{
+  "name": "CyberLab ASIR | Exam Simulator",
+  "short_name": "CyberLab PWA",
+  "description": "Simulador de Exámenes y Gamificación PWA para Sistemas, Redes y Ciberseguridad (ASIR)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#d97706",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

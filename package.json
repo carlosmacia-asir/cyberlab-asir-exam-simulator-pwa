@@ -1,0 +1,20 @@
+{
+  "name": "cyberlab-asir-exam-simulator-pwa",
+  "version": "1.0.0",
+  "description": "Interactive PWA Exam Simulator with gamification, offline Service Worker, Firebase role-based rules and Node.js question generator.",
+  "main": "scripts/generate_demo_questions.js",
+  "scripts": {
+    "build:questions": "node scripts/generate_demo_questions.js"
+  },
+  "keywords": [
+    "pwa",
+    "exam-simulator",
+    "asir",
+    "cybersecurity",
+    "firebase",
+    "service-worker",
+    "javascript"
+  ],
+  "author": "Carlos Maciá Flores",
+  "license": "MIT"
+}

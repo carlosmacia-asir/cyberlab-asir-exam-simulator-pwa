@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLab ASIR | Exam Simulator PWA</title>
+    <meta name="description" content="Simulador interactivo de exámenes PWA para Redes, Sistemas Linux/Windows, Ciberseguridad y Cloud. Gamificación, modo offline y soporte bilingüe ES/EN.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CyberLab ASIR | Exam Simulator PWA">
+    <meta property="og:description" content="Simulador interactivo de exámenes PWA para Redes, Sistemas, Ciberseguridad y Cloud. Gamificación y modo offline.">
+    <meta property="og:image" content="images/logo.svg">
+
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Security Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d97706">
+</head>
+<body class="body-login theme-dark">
+
+    <!-- Ambient Background Accents -->
+    <div class="glow-accent glow-1"></div>
+    <div class="glow-accent glow-2"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="desktop-app-container">
+
+        <!-- LEFT SIDEBAR: Branding, Profile & Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area" onclick="goToLogin()" title="Volver al inicio / Cerrar sesión">
+                    <img src="images/logo.svg" alt="CyberLab Logo" class="logo-img">
+                    <h1>CYBERLAB ASIR</h1>
+                </div>
+            </div>
+
+            <!-- Student Profile Badge Area -->
+            <div class="sidebar-profile-card">
+                <div class="profile-avatar-wrapper">
+                    <div class="avatar-glow"></div>
+                    <img src="images/avatar_1.svg" alt="Avatar" class="sidebar-avatar" id="sidebar-avatar-img">
+                </div>
+                <div class="profile-details">
+                    <h3 id="sidebar-student-name"></h3>
+                    <div style="display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 6px; flex-wrap: wrap;">
+                        <span class="badge-gold" id="sidebar-rank-label">Junior SysAdmin</span>
+                        <span class="role-badge badge-role-alumno" id="sidebar-role-badge"><i class="fa-solid fa-user-graduate"></i> Alumno</span>
+                    </div>
+                </div>
+                <!-- XP Tracker inside Sidebar -->
+                <div class="sidebar-xp-tracker">
+                    <div class="xp-labels">
+                        <span class="lbl-translation" data-key="lbl-career-level">Nivel de Carrera:</span>
+                        <strong class="text-gold" id="sidebar-level-text">Nivel 3</strong>
+                    </div>
+                    <div class="xp-bar-track">
+                        <div class="xp-bar-fill" id="sidebar-xp-bar" style="width: 80%;"></div>
+                    </div>
+                    <span class="xp-text-value" id="sidebar-xp-ratio">240 / 300 XP</span>
+                </div>
+                <!-- Cerrar Sesión Button inside Profile Card -->
+                <button class="btn-logout" id="btn-logout-sidebar" onclick="handleFirebaseLogout()" title="Cerrar sesión">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="lbl-translation" data-key="lbl-logout-btn">Cerrar Sesión</span>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation Tabs -->
+            <nav class="sidebar-nav">
+                <button class="nav-tab active" id="tab-btn-home" onclick="switchTab('home')">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="lbl-translation" data-key="lbl-nav-home">Inicio</span>
+                </button>
+                <button class="nav-tab" id="tab-btn-test" onclick="switchTab('test')">
+                    <i class="fa-solid fa-paste"></i>
+                    <span class="lbl-translation" data-key="lbl-nav-test">Tests</span>
+                </button>
+                <button class="nav-tab" id="tab-btn-ranks" onclick="switchTab('ranks')">
+                    <i class="fa-solid fa-award"></i>
+                    <span class="lbl-translation" data-key="lbl-nav-ranks">Rangos</span>
+                </button>
+                <button class="nav-tab" id="tab-btn-profile" onclick="switchTab('profile')">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="lbl-translation" data-key="lbl-nav-profile">Perfil</span>
+                </button>
+                <button class="nav-tab" id="tab-btn-presencial" onclick="switchTab('presencial')">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span class="lbl-translation" data-key="lbl-nav-presencial">Arquitectura</span>
+                </button>
+            </nav>
+
+
+            <div class="sidebar-footer">
+                <p>&copy; 2026 CyberLab ASIR</p>
+                <p class="small-tag">Exam Simulator PWA</p>
+            </div>
+        </aside>
+
+        <!-- MAIN PANEL: Viewport & Top Header -->
+        <main class="main-panel">
+            
+            <!-- Persistent Top Header -->
+            <header class="main-header">
+                <div class="header-logo-section">
+                    <div class="logo-area-header" onclick="goToLogin()" title="Volver al inicio / Cerrar sesión">
+                        <img src="images/logo.svg" alt="CyberLab Logo" class="logo-img-header">
+                        <h2>CYBERLAB ASIR</h2>
+                    </div>
+                    <div class="header-divider"></div>
+                    <div class="header-breadcrumbs">
+                        <span class="breadcrumbs-active" id="breadcrumb-title">Conocenos</span>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <div class="lang-selector-group">
+                        <button class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es')">ES</button>
+                        <button class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+                    </div>
+                    <button class="theme-toggle-btn" id="btn-audio-toggle" onclick="toggleAudioMute()" title="Silenciar Sonido" style="margin-right: 8px;">
+                        <i class="fa-solid fa-volume-high" id="audio-toggle-icon" style="color: var(--gold-primary);"></i>
+                    </button>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">
+                        <i class="fa-solid fa-sun text-gold" id="theme-icon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- dynamic viewports content -->
+            <div class="content-viewport">
+
+                <!-- SCREEN 1: LOGIN / AUTH SCREEN -->
+                <div class="app-screen screen-active" id="screen-login">
+                    <div class="login-container">
+                        <div class="login-branding">
+                            <div class="emblem-wrapper">
+                                <div class="emblem-shield">
+                                    <img src="images/logo.svg" alt="CyberLab Emblem" class="emblem-logo">
+                                </div>
+                                <div class="emblem-glow"></div>
+                            </div>
+                            <h2>CYBERLAB ASIR</h2>
+                            <p class="lbl-translation" data-key="lbl-login-subtitle">SIMULADOR DE EXÁMENES PWA</p>
+                        </div>
+                        <!-- Firebase Demo Mode Badge Indicator -->
+                        <div class="demo-mode-badge" id="demo-badge" style="display: none;">
+                            <span class="pulse-dot"></span>
+                            <span class="lbl-translation" data-key="lbl-firebase-demo">Firebase Simulado (Modo Demo)</span>
+                        </div>
+
+                        <div class="login-form">
+                            <!-- Auth Tabs -->
+                            <div class="auth-tabs">
+                                <button class="auth-tab active" id="tab-login" onclick="setAuthMode('login')">
+                                    <span class="lbl-translation" data-key="lbl-auth-mode-login">Iniciar Sesión</span>
+                                </button>
+                                <button class="auth-tab" id="tab-register" onclick="setAuthMode('register')">
+                                    <span class="lbl-translation" data-key="lbl-auth-mode-register">Registrarse</span>
+                                </button>
+                            </div>
+
+                            <!-- Register-only Full Name field -->
+                            <div class="input-group" id="group-fullname" style="display: none;">
+                                <label for="username" class="lbl-translation" data-key="lbl-username-label"><i class="fa-solid fa-user"></i> NOMBRE COMPLETO</label>
+                                <input type="text" id="username" placeholder="Introduce tu nombre de alumno" maxlength="50">
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="input-group">
+                                <label for="email" class="lbl-translation" data-key="lbl-email-label"><i class="fa-solid fa-envelope"></i> CORREO ELECTRÓNICO</label>
+                                <input type="email" id="email" placeholder="ejemplo@academia.com">
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="input-group">
+                                <label for="password" class="lbl-translation" data-key="lbl-password-label"><i class="fa-solid fa-key"></i> CONTRASEÑA</label>
+                                <input type="password" id="password" placeholder="Tu contraseña de seguridad">
+                            </div>
+                            
+                            <!-- Action button -->
+                            <button class="btn btn-primary btn-block" id="btn-auth-submit" onclick="submitAuthForm()">
+                                <span class="lbl-translation" data-key="lbl-login-btn" id="btn-auth-text">ENTRAR AL SIMULADOR</span> <i class="fa-solid fa-arrow-right-to-bracket ml-2" id="btn-auth-icon"></i>
+                            </button>
+
+                            <!-- Quick Demo Access Button -->
+                            <button class="btn btn-gold btn-block" id="btn-quick-demo" onclick="submitQuickDemoAuth()" style="margin-top: 10px;">
+                                <i class="fa-solid fa-bolt mr-2"></i> <span class="lbl-translation" data-key="lbl-quick-demo-btn">Acceso Rápido (Modo Demo)</span>
+                            </button>
+
+                            <!-- Social Auth Divider -->
+                            <div class="auth-divider">
+                                <span class="lbl-translation" data-key="lbl-auth-divider">O</span>
+                            </div>
+
+                            <!-- Google Auth Button -->
+                            <button class="btn btn-google btn-block" id="btn-google-submit" onclick="submitGoogleAuth()">
+                                <i class="fa-brands fa-google mr-2"></i> <span class="lbl-translation" data-key="lbl-google-btn">Continuar con Google (Simulado)</span>
+                            </button>
+
+                            <!-- Toggle Link -->
+                            <div class="auth-toggle-link" onclick="toggleAuthMode()">
+                                <span id="auth-toggle-text" class="lbl-translation" data-key="lbl-toggle-to-register">¿No tienes cuenta? Regístrate aquí</span>
+                            </div>
+
+                            <!-- Legitimacy Disclaimer -->
+                            <div class="login-disclaimer">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span class="lbl-translation" data-key="lbl-login-disclaimer">Demostración interactiva (Portfolio PWA). En modo demo las sesiones y el progreso se guardan de forma local en tu navegador sin enviar credenciales externas.</span>
+                            </div>
+                        </div>
+                        
+                        <div class="login-footer">
+                            <i class="fa-solid fa-shield-halved text-gold"></i> <span class="lbl-translation" data-key="lbl-login-footer">Entorno Educativo PWA · Offline Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 2: HOME DASHBOARD -->
+                <div class="app-screen" id="screen-home">
+                    <div class="dashboard-greeting">
+                        <h2><span class="lbl-translation" data-key="lbl-welcome-back">Bienvenido de nuevo,</span> <span id="home-student-name" class="text-gold"></span></h2>
+                        <p class="lbl-translation" data-key="lbl-home-desc">Aquí tienes el estado general de tu entrenamiento táctico y tus metas de hoy.</p>
+                    </div>
+
+                    <!-- FEATURE HIGHLIGHT BANNER -->
+                    <div class="academy-ads-banner" id="academy-ads-banner">
+                        <div class="ad-slides-container">
+                            <!-- Slide 1 -->
+                            <div class="ad-slide active" id="ad-slide-1">
+                                <div class="ad-badge"><i class="fa-solid fa-network-wired text-gold"></i> <span class="lbl-translation" data-key="lbl-ad1-badge">Módulo ASIR</span></div>
+                                <h3 class="lbl-translation" data-key="lbl-ad1-title">Entrena Redes, Linux, Ciberseguridad y Cloud</h3>
+                                <p class="lbl-translation" data-key="lbl-ad1-desc">Pon a prueba tus conocimientos técnicos con simulacros cronometrados, explicaciones detalladas y modo de revisión por filtros.</p>
+                                <button onclick="switchTab('test')" class="btn btn-gold btn-ad">
+                                    <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-ad-btn1">Ir a los Tests</span>
+                                </button>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="ad-slide" id="ad-slide-2">
+                                <div class="ad-badge"><i class="fa-solid fa-trophy text-gold"></i> <span class="lbl-translation" data-key="lbl-ad2-badge">Gamificación</span></div>
+                                <h3 class="lbl-translation" data-key="lbl-ad2-title">Sube de Nivel y Desbloquea Certificaciones</h3>
+                                <p class="lbl-translation" data-key="lbl-ad2-desc">Completa misiones diarias, mantén tu racha semanal y desbloquea tu Credencial Digital en el panel de perfil.</p>
+                                <button onclick="switchTab('ranks')" class="btn btn-gold btn-ad">
+                                    <i class="fa-solid fa-award"></i> <span class="lbl-translation" data-key="lbl-ad-btn2">Ver Plan de Rangos</span>
+                                </button>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="ad-slide" id="ad-slide-3">
+                                <div class="ad-badge"><i class="fa-solid fa-shield-halved text-gold"></i> <span class="lbl-translation" data-key="lbl-ad3-badge">Arquitectura PWA</span></div>
+                                <h3 class="lbl-translation" data-key="lbl-ad3-title">Modo Offline, Service Worker y Reglas Firebase</h3>
+                                <p class="lbl-translation" data-key="lbl-ad3-desc">Instalable como aplicación nativa con caché Network-First para JSON, reglas de acceso por roles y compilación en Node.js.</p>
+                                <button onclick="switchTab('presencial')" class="btn btn-gold btn-ad">
+                                    <i class="fa-solid fa-layer-group"></i> <span class="lbl-translation" data-key="lbl-ad-btn3">Ver Arquitectura</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Banner controls -->
+                        <div class="ad-controls" id="ad-banner-dots">
+                            <span class="ad-dot active" onclick="setAdSlide(0)"></span>
+                            <span class="ad-dot" onclick="setAdSlide(1)"></span>
+                            <span class="ad-dot" onclick="setAdSlide(2)"></span>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Main Cards Layout -->
+                    <div class="dashboard-grid">
+                        
+                        <!-- Left Section: Main Stats & Daily Mission -->
+                        <div class="grid-left-col">
+                            <!-- Stats Blocks Row -->
+                            <div class="stats-blocks-container">
+                                <div class="stat-card level-circle-card" id="level-ring-tooltip" title="Progreso de Nivel: 0 / 100 XP (0%)">
+                                    <div class="circular-progress-wrapper">
+                                        <svg class="circular-progress-svg" viewBox="0 0 80 80">
+                                            <circle class="progress-bg" cx="40" cy="40" r="34"></circle>
+                                            <circle class="progress-bar" id="stat-level-ring" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
+                                        </svg>
+                                        <div class="circular-progress-value" id="stat-level-val">3</div>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="lbl-translation" data-key="lbl-career-level">Nivel de Carrera</span>
+                                        <span class="stat-xp-badge" id="stat-xp-ratio-val">0/100 XP</span>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon text-emerald"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="stat-info">
+                                        <span class="lbl-translation" data-key="lbl-stats-completed">Tests Completados</span>
+                                        <h3 id="stat-completed-val">0</h3>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon text-gold"><i class="fa-solid fa-percent"></i></div>
+                                    <div class="stat-info">
+                                        <span class="lbl-translation" data-key="lbl-stats-success">Porcentaje Aciertos</span>
+                                        <h3 id="stat-success-val">0%</h3>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon text-orange"><i class="fa-solid fa-fire text-orange"></i></div>
+                                    <div class="stat-info">
+                                        <span class="lbl-translation" data-key="lbl-stats-streak">Días de Racha</span>
+                                        <h3 id="stat-streak-val">5</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- WEEKLY STREAK TRACKER CARD (Option 1) -->
+                            <div class="panel-card weekly-streak-card" style="margin-bottom: 24px;">
+                                <div class="weekly-streak-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-card); padding-bottom: 12px;">
+                                    <div class="weekly-title-wrap" style="display: flex; align-items: center; gap: 10px;">
+                                        <i class="fa-solid fa-calendar-week text-gold" style="font-size: 1.2rem;"></i>
+                                        <h3 class="lbl-translation" data-key="lbl-weekly-streak-title" style="margin: 0; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700;">Racha Semanal de Estudio</h3>
+                                    </div>
+                                    <span class="weekly-streak-info" id="weekly-streak-summary" style="font-size: 0.8rem; font-weight: 600; color: var(--gold-primary);">Racha activa: 0 días</span>
+                                </div>
+                                <div class="weekly-days-row" id="weekly-days-container" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                    <!-- Filled dynamically by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- DAILY MISSION PANEL -->
+                            <div class="panel-card daily-mission-card">
+                                <div class="mission-header">
+                                    <div class="title-wrap">
+                                        <i class="fa-solid fa-bullseye text-gold star-pulse"></i>
+                                        <h3 class="lbl-translation" data-key="lbl-daily-mission">MISIÓN DIARIA</h3>
+                                    </div>
+                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                        <button class="btn btn-secondary btn-icon" id="btn-reroll-mission" onclick="rerollDailyMission()" style="padding: 6px 12px; font-size: 0.8rem;">
+                                            <i class="fa-solid fa-rotate"></i> <span class="lbl-translation" data-key="lbl-mission-change">Cambiar Misión</span>
+                                        </button>
+                                        <span class="mission-status-badge badge-locked" id="mission-status-text">Pendiente</span>
+                                    </div>
+                                </div>
+                                <div class="mission-body">
+                                    <h4 id="daily-mission-desc">Superar 1 test de cualquier módulo con una nota aprobatoria (5.0 o superior).</h4>
+                                    <p class="lbl-translation" data-key="lbl-mission-reward">Recompensa al reclamar: +100 XP Extra</p>
+                                    
+                                    <div class="mission-action-bar">
+                                        <div class="mission-progress-track">
+                                            <div class="mission-progress-fill" id="mission-progress" style="width: 0%;"></div>
+                                            <span id="mission-progress-text" style="position: absolute; width: 100%; text-align: center; font-size: 0.6rem; font-weight: 800; color: #fff; top: 50%; transform: translateY(-50%); text-shadow: 0 0 3px #000; left: 0;">0%</span>
+                                        </div>
+                                        <button class="btn btn-gold btn-disabled" id="btn-claim-mission" onclick="claimDailyMissionXp()" disabled>
+                                            <i class="fa-solid fa-gift"></i> <span class="lbl-translation" data-key="lbl-mission-claim">Reclamar Recompensa</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Help and quick info -->
+                            <!-- Help and quick info -->
+                            <div class="panel-card instructions-card">
+                                <div class="help-header">
+                                    <h3 class="lbl-translation" data-key="lbl-help-center"><i class="fa-solid fa-circle-info text-gold"></i> Centro de Ayuda rápida</h3>
+                                    <p class="lbl-translation" data-key="lbl-help-desc">Bienvenido a CyberLab ASIR. Utiliza el menú lateral para acceder a los módulos de test, rangos, perfil y arquitectura técnica.</p>
+                                </div>
+                                
+                                <!-- Help Category Grid -->
+                                <div class="help-grid">
+                                    <div class="help-grid-card active" onclick="selectHelpTopic('tests')" id="help-card-tests">
+                                        <div class="help-card-icon tests-color">
+                                            <i class="fa-solid fa-file-invoice"></i>
+                                        </div>
+                                        <h4 class="lbl-translation" data-key="lbl-help-card-tests">Simulador de Tests</h4>
+                                        <span class="help-card-hint lbl-translation" data-key="lbl-help-tap-view">Pulsar para ver</span>
+                                    </div>
+                                    
+                                    <div class="help-grid-card" onclick="selectHelpTopic('gamification')" id="help-card-gamification">
+                                        <div class="help-card-icon gamification-color">
+                                            <i class="fa-solid fa-trophy"></i>
+                                        </div>
+                                        <h4 class="lbl-translation" data-key="lbl-help-card-gamification">Rangos y XP</h4>
+                                        <span class="help-card-hint lbl-translation" data-key="lbl-help-tap-view">Pulsar para ver</span>
+                                    </div>
+                                    
+                                    <div class="help-grid-card" onclick="selectHelpTopic('missions')" id="help-card-missions">
+                                        <div class="help-card-icon missions-color">
+                                            <i class="fa-solid fa-calendar-check"></i>
+                                        </div>
+                                        <h4 class="lbl-translation" data-key="lbl-help-card-missions">Misiones Diarias</h4>
+                                        <span class="help-card-hint lbl-translation" data-key="lbl-help-tap-view">Pulsar para ver</span>
+                                    </div>
+                                    
+                                    <div class="help-grid-card" onclick="selectHelpTopic('install')" id="help-card-install">
+                                        <div class="help-card-icon settings-color">
+                                            <i class="fa-solid fa-download"></i>
+                                        </div>
+                                        <h4 class="lbl-translation" data-key="lbl-help-card-install">Instalar App</h4>
+                                        <span class="help-card-hint lbl-translation" data-key="lbl-help-tap-view">Pulsar para ver</span>
+                                    </div>
+                                    
+                                    <div class="help-grid-card admin-only" onclick="selectHelpTopic('admin-guide')" id="help-card-admin-guide" style="display: none;">
+                                        <div class="help-card-icon admin-color" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                            <i class="fa-solid fa-gears"></i>
+                                        </div>
+                                        <h4 class="lbl-translation" data-key="lbl-help-card-admin-guide">Añadir Tests (Admin)</h4>
+                                        <span class="help-card-hint lbl-translation" data-key="lbl-help-tap-view">Pulsar para ver</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Dynamic FAQs Content Container -->
+                                <div class="help-faq-container">
+                                    <!-- FAQ: Admin Guide -->
+                                    <div class="help-faq-content" id="faq-content-admin-guide">
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-admin-q1">Guía del Administrador: Cómo añadir más tests y preguntas a mano</h5>
+                                            <div class="lbl-translation" data-key="lbl-faq-admin-a1">
+                                                Cargando instrucciones de administración...
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- FAQ: Install App -->
+                                    <div class="help-faq-content" id="faq-content-install">
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-install-q1">¿Cómo instalo esta aplicación en mi dispositivo?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-install-a1">
+                                                Puedes instalar esta plataforma como una aplicación nativa (PWA) tanto en ordenadores como en dispositivos móviles Android o iOS.
+                                            </p>
+                                        </div>
+                                        <div class="faq-item" style="margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px;">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-install-q2">¿Cómo forzar la actualización o limpiar la caché si hay cambios?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-install-a2">
+                                                Si se ha realizado una actualización y no ves los cambios o experimentas un fallo gráfico, puedes limpiar la caché para forzar la recarga limpia.
+                                            </p>
+                                            <button onclick="forceClearCacheAndReload()" class="btn btn-gold" style="margin-top: 12px; width: 100%; max-width: 400px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.8rem; padding: 10px 16px; font-weight: 600;">
+                                                <i class="fa-solid fa-rotate-right"></i>
+                                                <span class="lbl-translation" data-key="btn-force-update">Forzar Actualización de la App</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- FAQ: Tests -->
+                                    <div class="help-faq-content active" id="faq-content-tests">
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-tests-q1">¿Cómo apruebo un test del temario?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-tests-a1">Para superar un test regular debes obtener una calificación de 5.0 o superior. Cada acierto suma puntos y cada fallo resta un porcentaje del valor de la pregunta (penalización estándar de examen oficial).</p>
+                                        </div>
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-tests-q2">¿Qué es el Simulacro de Examen (Test 4)?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-tests-a2">Es un examen cronometrado sin feedback inmediato hasta finalizarlo. Al terminar, podrás activar el "Modo Revisión" para filtrar aciertos, fallos y preguntas marcadas con su explicación técnica.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- FAQ: Gamification -->
+                                    <div class="help-faq-content" id="faq-content-gamification">
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-gam-q1">¿Cómo acumulo puntos de experiencia (XP)?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-gam-a1">Ganarás XP al completar tests (+XP según aciertos netos) y al reclamar la misión diaria (+100 XP). En modo Administrador también puedes probar la consola de simulación.</p>
+                                        </div>
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-gam-q2">¿Cómo desbloqueo nuevos Rangos y la Credencial?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-gam-a2">A medida que acumules XP subirás de Nivel de Carrera (Niveles 4, 7 y 10) ascendiendo de Junior SysAdmin hasta Systems Architect y habilitando tu Credencial Digital en el Perfil.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- FAQ: Missions -->
+                                    <div class="help-faq-content" id="faq-content-missions">
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-miss-q1">¿Cómo funciona la Misión Diaria?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-miss-a1">Cada día se te asigna una misión aleatoria (ej. aprobar un test, marcar una pregunta, conseguir una nota perfecta). Completa el objetivo requerido y pulsa el botón "Reclamar Recompensa" en tu panel para añadir +100 XP a tu perfil.</p>
+                                        </div>
+                                        <div class="faq-item">
+                                            <h5 class="lbl-translation" data-key="lbl-faq-miss-q2">¿Puedo cambiar una misión si es muy difícil?</h5>
+                                            <p class="lbl-translation" data-key="lbl-faq-miss-a2">Sí, puedes pulsar el botón "Cambiar Misión" para recibir una nueva misión de forma gratuita. No obstante, solo se permite un cambio por día y este botón se bloqueará automáticamente una vez que la misión haya sido completada o reclamada.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Section: Activity log feed -->
+                        <div class="grid-right-col">
+                            <div class="panel-card activity-card admin-only">
+                                <h3 class="lbl-translation" data-key="lbl-timeline-title"><i class="fa-solid fa-bolt text-gold"></i> Registro de Actividad</h3>
+                                <div class="activity-timeline" id="desktop-activity-timeline">
+                                    <!-- Log entries injected dynamically -->
+                                    <div class="timeline-item" style="border-left-color: var(--gold-primary)">
+                                        <span class="time">13:15:00</span>
+                                        <p>Base de datos bilingüe ASIR cargada para simulación.</p>
+                                    </div>
+                                    <div class="timeline-item" style="border-left-color: var(--emerald-primary)">
+                                        <span class="time">13:10:00</span>
+                                        <p>Motor PWA y modo de persistencia local inicializados.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="panel-card status-card admin-only">
+                                <h3 class="lbl-translation" data-key="lbl-status-title"><i class="fa-solid fa-server text-gold"></i> Conexión del Simulador</h3>
+                                <div class="status-indicator-row">
+                                    <span class="indicator-dot online"></span>
+                                    <span><span class="lbl-translation" data-key="lbl-server-status">Banco de Preguntas:</span> <strong class="lbl-translation" data-key="lbl-connected">Conectado</strong></span>
+                                </div>
+                                <div class="status-indicator-row">
+                                    <span class="indicator-dot online"></span>
+                                    <span><span class="lbl-translation" data-key="lbl-db-status">Módulos Activos:</span> <strong>4 / 4</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SCREEN 3: TESTS DIRECTORY AND SYLLABUS -->
+                <div class="app-screen" id="screen-test">
+                    <div class="section-title">
+                        <h3 class="lbl-translation" data-key="lbl-areas-title">MÓDULOS DE ENTRENAMIENTO ASIR</h3>
+                        <p class="lbl-translation" data-key="lbl-areas-subtitle">Tests aislados por área técnica y modo examen</p>
+                    </div>
+
+                    <!-- Grid of modules -->
+                    <div class="modules-grid-layout">
+                        <!-- Area 1: Networking -->
+                        <div class="module-desktop-card area-juridica" onclick="selectArea('juridica')">
+                            <div class="card-icon-banner">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="lbl-translation" data-key="lbl-mod-juridica">Redes y Protocolos</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-juridica-desc">Modelo OSI, TCP/IP, subnetting, DNS, DHCP, VLANs y HTTP.</p>
+                                <div class="card-footer">
+                                    <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
+                                    <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area 2: Operating Systems -->
+                        <div class="module-desktop-card area-socioprofesional" onclick="selectArea('socioprofesional')">
+                            <div class="card-icon-banner">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="lbl-translation" data-key="lbl-mod-socioprof">Sistemas Linux &amp; Windows</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-socioprof-desc">Permisos, systemd, cron, PowerShell, Active Directory y fstab.</p>
+                                <div class="card-footer">
+                                    <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
+                                    <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area 3: Cybersecurity -->
+                        <div class="module-desktop-card area-tecnicoprofesional" onclick="selectArea('tecnicoprofesional')">
+                            <div class="card-icon-banner">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="lbl-translation" data-key="lbl-mod-tecnicoprof">Ciberseguridad</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-tecnicoprof-desc">Tríada CIA, mínimo privilegio, XSS, MFA, SSH, DMZ y reglas RBAC.</p>
+                                <div class="card-footer">
+                                    <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
+                                    <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area 4: Cloud & Automation -->
+                        <div class="module-desktop-card area-instrumental" onclick="selectArea('instrumental')">
+                            <div class="card-icon-banner">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="lbl-translation" data-key="lbl-mod-instrumental">Cloud, Web y Automatización</h4>
+                                <p class="lbl-translation" data-key="lbl-mod-instrumental-desc">PWA, Service Workers, Netlify, Firebase, Git y scripts Node.js.</p>
+                                <div class="card-footer">
+                                    <span class="badge-card"><i class="fa-solid fa-folder"></i> <span class="lbl-translation" data-key="lbl-mod-test-info">4 Tests (10 c/u)</span></span>
+                                    <span class="module-status text-emerald"><i class="fa-solid fa-circle-check"></i> <span class="lbl-translation" data-key="lbl-mod-active">Activo</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 4: TEST SELECTOR -->
+                <div class="app-screen" id="screen-test-selector">
+                    <div class="selector-header">
+                        <button class="btn btn-secondary btn-icon lbl-translation" data-key="lbl-back" onclick="switchTab('test')">
+                            <i class="fa-solid fa-arrow-left"></i> Volver a Áreas
+                        </button>
+                        <h2 id="selector-area-title">Redes y Protocolos</h2>
+                    </div>
+
+                    <div class="info-bubble">
+                        <i class="fa-solid fa-circle-exclamation text-gold"></i>
+                        <p class="lbl-translation" data-key="lbl-selector-desc">Cada test consta de 10 preguntas técnicas con explicación detallada.</p>
+                    </div>
+
+                    <div class="tests-selection-grid">
+                        <!-- Test 1 Card -->
+                        <div class="test-select-card" onclick="startActualQuiz(1)">
+                            <div class="test-card-header">
+                                <span class="test-number-badge">1</span>
+                                <h4 class="lbl-translation" data-key="lbl-test-card1-title">Test de Nivel 1: Fundamentos</h4>
+                            </div>
+                            <p class="lbl-translation" data-key="lbl-test-card1-desc">10 preguntas de iniciación con corrección instantánea.</p>
+                            <button class="btn btn-primary btn-block lbl-translation" data-key="lbl-start">
+                                <i class="fa-solid fa-play"></i> Iniciar Test
+                            </button>
+                        </div>
+                        
+                        <!-- Test 2 Card -->
+                        <div class="test-select-card" onclick="startActualQuiz(2)">
+                            <div class="test-card-header">
+                                <span class="test-number-badge">2</span>
+                                <h4 class="lbl-translation" data-key="lbl-test-card2-title">Test de Nivel 2: Intermedio</h4>
+                            </div>
+                            <p class="lbl-translation" data-key="lbl-test-card2-desc">10 preguntas barajadas para consolidar conceptos clave.</p>
+                            <button class="btn btn-primary btn-block lbl-translation" data-key="lbl-start">
+                                <i class="fa-solid fa-play"></i> Iniciar Test
+                            </button>
+                        </div>
+                        
+                        <!-- Test 3 Card -->
+                        <div class="test-select-card" onclick="startActualQuiz(3)">
+                            <div class="test-card-header">
+                                <span class="test-number-badge">3</span>
+                                <h4 class="lbl-translation" data-key="lbl-test-card3-title">Test de Nivel 3: Avanzado</h4>
+                            </div>
+                            <p class="lbl-translation" data-key="lbl-test-card3-desc">10 preguntas técnicas y escenarios de administración.</p>
+                            <button class="btn btn-primary btn-block lbl-translation" data-key="lbl-start">
+                                <i class="fa-solid fa-play"></i> Iniciar Test
+                            </button>
+                        </div>
+                        
+                        <!-- Test 4 Card: Simulacro de Examen -->
+                        <div class="test-select-card card-exam" onclick="startActualQuiz(4)">
+                            <span class="badge-exam lbl-translation" data-key="lbl-badge-exam">MODO EXAMEN</span>
+                            <div class="test-card-header">
+                                <span class="test-number-badge">4</span>
+                                <h4 class="lbl-translation" data-key="lbl-test-card4-title">Simulacro Cronometrado</h4>
+                            </div>
+                            <p class="lbl-translation" data-key="lbl-test-card4-desc">Cuestionario sin feedback inmediato ni explicaciones hasta finalizar.</p>
+                            <button class="btn btn-primary btn-block lbl-translation" data-key="lbl-start-exam">
+                                <i class="fa-solid fa-file-shield"></i> Iniciar Simulacro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 5: ACTIVE QUIZ RUNNER (Desktop Split Layout) -->
+                <div class="app-screen" id="screen-quiz">
+                    <div class="quiz-desktop-split-container">
+                        
+                        <!-- Left Panel: Quiz Content & Controls -->
+                        <div class="quiz-content-pane">
+                            <div class="quiz-header-bar">
+                                <h3 id="quiz-header-area">Redes y Protocolos - Test 1</h3>
+                                <div class="quiz-timer"><i class="fa-solid fa-stopwatch text-gold animate-pulse"></i> <span id="quiz-timer-text">10:00</span></div>
+                            </div>
+                            
+                            <!-- Progress slider -->
+                            <div class="quiz-progress-wrapper">
+                                <div class="progress-labels">
+                                    <span class="lbl-translation" data-key="lbl-quiz-progress-title">Progreso del Test</span>
+                                    <span id="quiz-question-counter">Pregunta 1 de 10</span>
+                                </div>
+                                <div class="quiz-progress-track">
+                                    <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 1%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Question Box -->
+                            <div class="quiz-question-box">
+                                <p id="quiz-question-text">¿Cargando pregunta...?</p>
+                            </div>
+
+                            <!-- Options Grid -->
+                            <div class="quiz-options-list">
+                                <button class="option-btn" id="opt-A" onclick="selectOption('A')">
+                                    <span class="opt-letter">A</span>
+                                    <span class="opt-text" id="opt-A-text">Opción A</span>
+                                </button>
+                                <button class="option-btn" id="opt-B" onclick="selectOption('B')">
+                                    <span class="opt-letter">B</span>
+                                    <span class="opt-text" id="opt-B-text">Opción B</span>
+                                </button>
+                                <button class="option-btn" id="opt-C" onclick="selectOption('C')">
+                                    <span class="opt-letter">C</span>
+                                    <span class="opt-text" id="opt-C-text">Opción C</span>
+                                </button>
+                                <button class="option-btn" id="opt-D" onclick="selectOption('D')">
+                                    <span class="opt-letter">D</span>
+                                    <span class="opt-text" id="opt-D-text">Opción D</span>
+                                </button>
+                            </div>
+
+                            <!-- Explanation Box -->
+                            <div class="explanation-box" id="quiz-explanation-box" style="display: none;">
+                                <div class="explanation-title">
+                                    <i class="fa-solid fa-circle-info text-gold"></i>
+                                    <h5 class="lbl-translation" data-key="lbl-explanation-title">Fundamentación Legal y Técnica</h5>
+                                </div>
+                                <p id="quiz-explanation-text">Explicación teórica de la pregunta...</p>
+                            </div>
+
+                            <!-- Review Mode Banner (hidden by default) -->
+                            <div class="review-mode-banner" id="review-mode-banner" style="display: none;">
+                                <div class="review-banner-content">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <span class="lbl-translation" data-key="lbl-review-banner">Modo Revisión — Repasando respuestas del examen</span>
+                                </div>
+                                <button class="btn btn-exit-review-main" id="btn-exit-review-main" onclick="exitReviewMode()">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span class="lbl-translation" data-key="lbl-exit-review-main">Salir de Revisión</span>
+                                </button>
+                            </div>
+
+                            <!-- Bottom Control Bar -->
+                            <div class="quiz-control-bar">
+                                <button class="btn btn-secondary btn-icon lbl-translation" data-key="lbl-prev" id="prev-btn" onclick="prevQuestion()">
+                                    <i class="fa-solid fa-chevron-left"></i> Anterior
+                                </button>
+                                <button class="btn btn-secondary btn-icon" id="flag-btn" onclick="toggleFlagQuestion()">
+                                    <i class="fa-solid fa-bookmark" id="flag-icon"></i> <span id="flag-btn-text">Marcar</span>
+                                </button>
+                                <button class="btn btn-primary btn-icon lbl-translation" data-key="lbl-next" id="next-btn" onclick="nextQuestion()">
+                                    Siguiente <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Fixed Grid of Question Badges -->
+                        <div class="quiz-grid-sidebar">
+                            <div class="sidebar-grid-header">
+                                <h4 class="lbl-translation" data-key="lbl-quiz-grid-title">Índice de Preguntas</h4>
+                                <button class="btn btn-finish btn-block lbl-translation" id="btn-finish-quiz" data-key="lbl-finish-btn" onclick="showFinishConfirmation()">
+                                    <i class="fa-solid fa-check-double"></i> Finalizar y Calificar
+                                </button>
+                                <button class="btn btn-block admin-only" id="btn-admin-autocomplete" onclick="adminAutoCompleteTest()" style="margin-top: 8px; background: #0ea5e9; color: #ffffff; border: 1px solid #0284c7; display: none;">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-completar 100%
+                                </button>
+                                <!-- Review Mode Filters bar -->
+                                <div class="review-filters-bar" id="review-filters-bar" style="display: none;">
+                                    <button class="filter-tab active" onclick="setReviewFilter('all')">Todas</button>
+                                    <button class="filter-tab" onclick="setReviewFilter('correct')">Aciertos</button>
+                                    <button class="filter-tab" onclick="setReviewFilter('incorrect')">Fallos</button>
+                                    <button class="filter-tab" onclick="setReviewFilter('flagged')">Marcadas</button>
+                                </div>
+                                <button class="btn btn-exit-review btn-block" id="btn-exit-review" onclick="exitReviewMode()" style="display:none;">
+                                    <i class="fa-solid fa-arrow-left"></i> <span class="lbl-translation" data-key="lbl-exit-review">Volver a Resultados</span>
+                                </button>
+                            </div>
+                            
+                            <div class="sidebar-grid-scroll">
+                                <div class="questions-grid" id="questions-grid-container">
+                                    <!-- Dynamically filled with 100 question badges -->
+                                </div>
+                            </div>
+
+                            <div class="sidebar-grid-legend">
+                                <div class="legend-item"><span class="legend-dot unanswered"></span> <span class="lbl-translation" data-key="lbl-legend-empty">Vacía</span></div>
+                                <div class="legend-item"><span class="legend-dot correct"></span> <span class="lbl-translation" data-key="lbl-legend-correct">Correcta</span></div>
+                                <div class="legend-item"><span class="legend-dot incorrect"></span> <span class="lbl-translation" data-key="lbl-legend-incorrect">Incorrecta</span></div>
+                                <div class="legend-item"><span class="legend-dot flagged"></span> <span class="lbl-translation" data-key="lbl-legend-flagged">Marcada</span></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SCREEN 6: RESULTS -->
+                <div class="app-screen" id="screen-results">
+                    <div class="results-layout-container">
+                        <div class="results-header">
+                            <div class="emblem-wrapper">
+                                <div class="emblem-shield gold-glow">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
+                            </div>
+                            <h2 id="results-grade-label" class="lbl-translation" data-key="lbl-results-title">TEST COMPLETADO</h2>
+                            <p id="results-area-label" class="text-gold">Área Jurídica - Test 1</p>
+                        </div>
+         
+                        <!-- Results panels -->
+                        <div class="results-details-grid">
+                            <div class="panel-card results-stats-card">
+                                <h3 class="lbl-translation" data-key="lbl-results-official">Resultados Oficiales</h3>
+                                <div class="stat-grid" style="grid-template-columns: repeat(5, 1fr); gap: 8px;">
+                                    <div class="stat-badge-block">
+                                        <span class="value text-gold" id="results-score-value">8.5</span>
+                                        <span class="label lbl-translation" data-key="lbl-score-label">Nota Final</span>
+                                    </div>
+                                    <div class="stat-badge-block">
+                                        <span class="value text-emerald" id="results-correct-value">85</span>
+                                        <span class="label lbl-translation" data-key="lbl-correct-label">Aciertos</span>
+                                    </div>
+                                    <div class="stat-badge-block">
+                                        <span class="value text-red" id="results-incorrect-value">15</span>
+                                        <span class="label lbl-translation" data-key="lbl-incorrect-label">Errores</span>
+                                    </div>
+                                    <div class="stat-badge-block">
+                                        <span class="value text-orange" id="results-penalty-value">-7.5</span>
+                                        <span class="label lbl-translation" data-key="lbl-results-penalty">Penalización</span>
+                                    </div>
+                                    <div class="stat-badge-block">
+                                        <span class="value text-blue" id="results-net-value">77.5</span>
+                                        <span class="label lbl-translation" data-key="lbl-results-net-correct">Aciertos Netos</span>
+                                    </div>
+                                </div>
+                                <div class="verdict-bar" id="results-verdict-bar">
+                                    APROBADO
+                                </div>
+                            </div>
+         
+                            <!-- Reward card -->
+                            <div class="panel-card reward-xp-card">
+                                <i class="fa-solid fa-star text-gold star-pulse"></i>
+                                <div class="reward-meta">
+                                    <h4 class="lbl-translation" data-key="lbl-reward-title">Recompensa de Academia</h4>
+                                    <p class="text-gold" id="results-xp-award">+850 XP Conseguidos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contextual Summary Banner -->
+                        <div class="results-academy-promo" id="results-academy-promo" style="display: none; margin-top: 20px; margin-bottom: 30px; width: 100%;">
+                            <div class="promo-content" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; background: rgba(217, 119, 6, 0.04); border: 1px solid rgba(217, 119, 6, 0.2); border-radius: 12px; padding: 16px 20px;">
+                                <div class="promo-icon" style="font-size: 1.8rem; color: #fbbf24; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: rgba(217, 119, 6, 0.1); border-radius: 50%;"><i class="fa-solid fa-graduation-cap"></i></div>
+                                <div class="promo-text" style="flex-grow: 1; text-align: left;">
+                                    <h4 class="text-gold" id="results-promo-title" style="margin: 0 0 4px 0; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">RECOMENDACIÓN DE ENTRENAMIENTO</h4>
+                                    <p id="results-promo-desc" style="margin: 0; font-size: 0.7rem; color: var(--text-muted, #94a3b8); line-height: 1.4;">Utiliza el Modo Revisión para analizar cada pregunta con su explicación técnica o avanza al siguiente módulo.</p>
+                                </div>
+                                <div class="promo-action">
+                                    <a href="#" onclick="startReviewMode(); return false;" class="btn-level-ad" id="results-promo-link" style="font-size: 0.7rem; font-weight: 600; padding: 8px 14px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap; color: #fff; background: var(--gold-primary, #d97706); transition: all 0.3s;">
+                                        <i class="fa-solid fa-magnifying-glass"></i> <span id="results-promo-btn-text">Revisar Respuestas</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="results-actions-bar">
+                            <button class="btn btn-primary lbl-translation" data-key="lbl-back-panel" onclick="switchTab('home')">
+                                <i class="fa-solid fa-house"></i> Volver al Inicio
+                            </button>
+                            <button class="btn btn-secondary lbl-translation" data-key="lbl-back-modules" onclick="switchTab('test')">
+                                <i class="fa-solid fa-folder-open"></i> Volver a Módulos
+                            </button>
+                            <button class="btn btn-review" id="btn-review-quiz" onclick="startReviewMode()" style="display:none;">
+                                <i class="fa-solid fa-magnifying-glass"></i> <span class="lbl-translation" data-key="lbl-review-btn">Revisar Preguntas</span>
+                            </button>
+                            <button class="btn btn-outline-gold lbl-translation" data-key="lbl-retry" onclick="retryActiveQuiz()">
+                                <i class="fa-solid fa-rotate-left"></i> Reintentar Este Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 7: CAREERS & RANKS SCREEN -->
+                <div class="app-screen" id="screen-ranks">
+                    <div class="section-title">
+                        <h3 class="lbl-translation" data-key="lbl-ranks-title">PLAN DE PROGRESIÓN TÉCNICA ASIR</h3>
+                        <p class="lbl-translation" data-key="lbl-ranks-subtitle">Progreso gamificado de tu carrera en sistemas y ciberseguridad</p>
+                    </div>
+
+                    <div class="ranks-tree-container">
+                        <div class="rank-ladder-tree">
+                            <!-- Rank 4: Systems Architect -->
+                            <div class="rank-node node-locked" id="node-rank-4">
+                                <div class="node-icon bg-gold-dark">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div class="node-content">
+                                    <h4 class="lbl-translation" data-key="lbl-rank4-title">Systems Architect</h4>
+                                    <span class="node-level"><span class="lbl-translation" data-key="lbl-unlocks-at">Desbloquea en Nivel</span> 10</span>
+                                    <p class="lbl-translation" data-key="lbl-rank4-desc">Diseño de infraestructuras seguras, alta disponibilidad, automatización cloud y arquitectura de red.</p>
+                                </div>
+                                <div class="node-status"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+
+                            <!-- Rank 3: Security Analyst -->
+                            <div class="rank-node node-locked" id="node-rank-3">
+                                <div class="node-icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <div class="node-content">
+                                    <h4 class="lbl-translation" data-key="lbl-rank3-title">Security Analyst</h4>
+                                    <span class="node-level"><span class="lbl-translation" data-key="lbl-unlocks-at">Desbloquea en Nivel</span> 7</span>
+                                    <p class="lbl-translation" data-key="lbl-rank3-desc">Hardening de servidores, análisis de vulnerabilidades, reglas de acceso y monitorización.</p>
+                                </div>
+                                <div class="node-status"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+
+                            <!-- Rank 2: Network Specialist -->
+                            <div class="rank-node node-locked" id="node-rank-2">
+                                <div class="node-icon">
+                                    <i class="fa-solid fa-network-wired"></i>
+                                </div>
+                                <div class="node-content">
+                                    <h4 class="lbl-translation" data-key="lbl-rank2-title">Network Specialist</h4>
+                                    <span class="node-level"><span class="lbl-translation" data-key="lbl-unlocks-at">Desbloquea en Nivel</span> 4</span>
+                                    <p class="lbl-translation" data-key="lbl-rank2-desc">Gestión de redes LAN/VLAN, servicios DNS/DHCP y administración avanzada Linux/Windows.</p>
+                                </div>
+                                <div class="node-status" id="status-rank-2-icon"><i class="fa-solid fa-lock"></i></div>
+                            </div>
+
+                            <!-- Rank 1: Junior SysAdmin -->
+                            <div class="rank-node node-completed" id="node-rank-1">
+                                <div class="node-icon">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div class="node-content">
+                                    <h4 class="lbl-translation" data-key="lbl-rank1-title">Junior SysAdmin</h4>
+                                    <span class="node-level lbl-translation" data-key="lbl-rank1-status">Nivel 1 - 3 (Activo)</span>
+                                    <p class="lbl-translation" data-key="lbl-rank1-desc">Estudiante de ASIR en fase de consolidación de fundamentos de sistemas, redes y seguridad.</p>
+                                </div>
+                                <div class="node-status"><i class="fa-solid fa-circle-check text-emerald"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 8: STUDENT PROFILE & AVATAR EDITOR -->
+                <div class="app-screen" id="screen-profile">
+                    <div class="section-title">
+                        <h3 class="lbl-translation" data-key="lbl-nav-profile">Perfil del Alumno</h3>
+                        <p class="lbl-translation" data-key="lbl-profile-subtitle">Personaliza tu cuenta y simula ascensos tácticos.</p>
+                    </div>
+
+                    <div class="profile-layout-container">
+                        <!-- Customize profile panel -->
+                        <div class="panel-card profile-settings-card">
+                            <h3 class="lbl-translation" data-key="lbl-profile-name">Editar Datos de Alumno</h3>
+                            
+                            <div class="input-group">
+                                <label class="lbl-translation" data-key="lbl-username-label">NOMBRE COMPLETO</label>
+                                <input type="text" id="profile-username-input" oninput="updateProfileName(this.value)" value="" maxlength="50">
+                            </div>
+
+                            <div class="input-group" style="margin-top: 20px;">
+                                <label class="lbl-translation" data-key="lbl-profile-role-mode">Modo de Acceso</label>
+                                <div class="role-selector-group">
+                                    <button class="role-btn active" id="btn-role-alumno" onclick="setUserRole('alumno')">
+                                        <i class="fa-solid fa-user-graduate"></i> <span class="lbl-translation" data-key="lbl-role-alumno">Alumno</span>
+                                    </button>
+                                    <button class="role-btn" id="btn-role-admin" onclick="setUserRole('admin')">
+                                        <i class="fa-solid fa-user-shield"></i> <span class="lbl-translation" data-key="lbl-role-admin">Administrador</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h4 class="lbl-translation" data-key="lbl-profile-avatar" style="margin-top: 24px; margin-bottom: 12px;">Selecciona tu Avatar</h4>
+                            <div class="avatar-gallery" style="margin-bottom: 24px;">
+                                <img src="images/avatar_1.svg" alt="Avatar 1" class="gallery-avatar active" onclick="selectGalleryAvatar(this, 'images/avatar_1.svg')">
+                                <img src="images/avatar_2.svg" alt="Avatar 2" class="gallery-avatar" onclick="selectGalleryAvatar(this, 'images/avatar_2.svg')">
+                                <img src="images/avatar_3.svg" alt="Avatar 3" class="gallery-avatar" onclick="selectGalleryAvatar(this, 'images/avatar_3.svg')">
+                                <img src="images/avatar_4.svg" alt="Avatar 4" class="gallery-avatar" onclick="selectGalleryAvatar(this, 'images/avatar_4.svg')">
+                            </div>
+
+                            <!-- Backup & Restore section -->
+                            <h4 style="margin-top: 28px; margin-bottom: 8px;"><i class="fa-solid fa-database text-gold"></i> Copia de Seguridad</h4>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Exporta tu progreso académico a un archivo o impórtalo desde otro dispositivo.</p>
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-outline-gold" onclick="exportStudentProgress()" style="flex: 1; padding: 10px; font-size: 0.75rem;">
+                                    <i class="fa-solid fa-file-export"></i> Exportar Progreso
+                                </button>
+                                <button class="btn btn-outline-gold" onclick="triggerImportProgress()" style="flex: 1; padding: 10px; font-size: 0.75rem;">
+                                    <i class="fa-solid fa-file-import"></i> Importar Progreso
+                                </button>
+                                <input type="file" id="import-progress-file" onchange="importStudentProgress(event)" style="display: none;" accept=".json">
+                            </div>
+                        </div>
+
+
+                        <!-- Right Column: TIP Card + Simulation Sandbox -->
+                        <div class="profile-right-column">
+                            <!-- Simulated TIP License Card -->
+                            <div class="tip-license-card" id="tip-card">
+                                <div class="tip-card-shine"></div>
+                                <div class="tip-card-watermark"></div>
+                                
+                                <div class="tip-card-header">
+                                    <img src="images/logo.svg" class="tip-card-logo" alt="CyberLab Logo">
+                                    <div class="tip-card-header-text">
+                                        <h4 class="lbl-translation" data-key="lbl-tip-card-title">CREDENCIAL DIGITAL DE ESPECIALISTA</h4>
+                                        <span class="lbl-translation" data-key="lbl-tip-card-subtitle">CYBERLAB ASIR · EXAM SIMULATOR PWA</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="tip-card-body">
+                                    <div class="tip-card-left">
+                                        <div class="tip-card-avatar-wrapper">
+                                            <img src="images/avatar_1.svg" id="tip-card-avatar" alt="Avatar">
+                                        </div>
+                                        <div class="tip-card-chip">
+                                            <div class="chip-line"></div>
+                                            <div class="chip-line"></div>
+                                            <div class="chip-line"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="tip-card-right">
+                                        <div class="tip-field">
+                                            <label class="lbl-translation" data-key="lbl-tip-field-name">ESTUDIANTE</label>
+                                            <div class="tip-value" id="tip-card-name">-</div>
+                                        </div>
+                                        <div class="tip-field">
+                                            <label class="lbl-translation" data-key="lbl-tip-field-number">ID CREDENCIAL</label>
+                                            <div class="tip-value" id="tip-card-number">CL-000000</div>
+                                        </div>
+                                        <div class="tip-row-half">
+                                            <div class="tip-field">
+                                                <label class="lbl-translation" data-key="lbl-tip-field-rank">CATEGORÍA</label>
+                                                <div class="tip-value" id="tip-card-rank">-</div>
+                                            </div>
+                                            <div class="tip-field">
+                                                <label class="lbl-translation" data-key="lbl-tip-field-expiry">EXPEDICIÓN</label>
+                                                <div class="tip-value" id="tip-card-expiry">-</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tip-card-footer">
+                                    <div class="tip-status-badge" id="tip-card-status">
+                                        <span class="status-dot"></span>
+                                        <span id="tip-card-status-text">EN TRÁMITE / ALUMNO</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Floating specialties badges on the card -->
+                                <div class="tip-badges-container" id="tip-card-badges-area"></div>
+                            </div>
+
+                            <!-- Simulation sandbox panel -->
+                            <div class="panel-card dev-settings-card admin-only">
+                                <h3 class="lbl-translation" data-key="lbl-dev-title"><i class="fa-solid fa-square-poll-horizontal text-gold"></i> Consola Simuladora</h3>
+                                <p class="lbl-translation" data-key="lbl-dev-desc">Utiliza estos accesos directos para simular respuestas rápidas o forzar el ascenso.</p>
+                                <div class="dev-buttons">
+                                    <button class="btn btn-panel lbl-translation" data-key="lbl-dev-btn1" onclick="simulateCorrectAnswer()"><i class="fa-solid fa-plus-circle"></i> +50 XP (Acierto)</button>
+                                    <button class="btn btn-panel lbl-translation" data-key="lbl-dev-btn2" onclick="simulateLevelUp()"><i class="fa-solid fa-circle-up text-gold"></i> Forzar Nivel 4</button>
+                                    <button class="btn btn-panel btn-reset lbl-translation" data-key="lbl-dev-btn3" onclick="resetStats()"><i class="fa-solid fa-rotate-left"></i> Reiniciar Datos</button>
+                                </div>
+                            </div>
+
+                            <!-- Student management panel (admin only) -->
+                            <div class="panel-card dev-settings-card admin-only" style="margin-top: 20px;">
+                                <h3><i class="fa-solid fa-users text-gold"></i> <span class="lbl-translation" data-key="lbl-mgmt-title">Gestión de Alumnos</span></h3>
+                                <p class="lbl-translation" data-key="lbl-mgmt-desc">Administra y restablece el progreso de los alumnos registrados en este equipo.</p>
+                                <div class="student-list-container" id="admin-student-list" style="margin-top: 15px; max-height: 250px; overflow-y: auto;">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SPECIALTIES AND TECHNICAL CERTIFICATIONS -->
+                    <div class="specialties-section">
+                        <h4 class="lbl-translation" data-key="lbl-spec-section-title"><i class="fa-solid fa-medal text-gold"></i> Insignias y Especialidades Técnicas</h4>
+                        <div class="specialties-grid" id="specialties-cards-grid">
+                            <!-- Specialty 1: Networking -->
+                            <div class="specialty-card status-locked" id="spec-card-networking">
+                                <div class="specialty-header">
+                                    <div class="specialty-icon"><i class="fa-solid fa-network-wired"></i></div>
+                                    <span class="specialty-status-badge badge-locked" id="spec-badge-networking">Bloqueado</span>
+                                </div>
+                                <h5 class="lbl-translation" data-key="lbl-spec1-title">Especialista en Redes</h5>
+                                <p class="lbl-translation" data-key="lbl-spec1-desc">Dominio de direccionamiento IPv4, VLANs, DNS, DHCP, puertos TCP/UDP y enrutamiento.</p>
+                                <div class="specialty-challenge">
+                                    <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec1-challenge">Alcanzar Nivel 2 y aprobar el Test 1 de Redes con nota &ge; 8.0.</span>
+                                </div>
+                                <a href="#" onclick="selectArea('juridica'); return false;" class="btn-info-course">
+                                    <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
+                                </a>
+                            </div>
+
+                            <!-- Specialty 2: Linux Admin -->
+                            <div class="specialty-card status-locked" id="spec-card-sysadmin">
+                                <div class="specialty-header">
+                                    <div class="specialty-icon"><i class="fa-solid fa-terminal"></i></div>
+                                    <span class="specialty-status-badge badge-locked" id="spec-badge-sysadmin">Bloqueado</span>
+                                </div>
+                                <h5 class="lbl-translation" data-key="lbl-spec2-title">Administrador Linux &amp; Windows</h5>
+                                <p class="lbl-translation" data-key="lbl-spec2-desc">Gestión de permisos POSIX, systemd, PowerShell, Active Directory y automatización.</p>
+                                <div class="specialty-challenge">
+                                    <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec2-challenge">Alcanzar Nivel 3 y aprobar el Test 2 de Sistemas con nota &ge; 8.0.</span>
+                                </div>
+                                <a href="#" onclick="selectArea('socioprofesional'); return false;" class="btn-info-course">
+                                    <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
+                                </a>
+                            </div>
+
+                            <!-- Specialty 3: Cybersecurity -->
+                            <div class="specialty-card status-locked" id="spec-card-cybersec">
+                                <div class="specialty-header">
+                                    <div class="specialty-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <span class="specialty-status-badge badge-locked" id="spec-badge-cybersec">Bloqueado</span>
+                                </div>
+                                <h5 class="lbl-translation" data-key="lbl-spec3-title">Analista de Ciberseguridad</h5>
+                                <p class="lbl-translation" data-key="lbl-spec3-desc">Hardening SSH, prevención XSS, MFA, DMZ, reglas de acceso Firestore y backups 3-2-1.</p>
+                                <div class="specialty-challenge">
+                                    <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec3-challenge">Alcanzar Nivel 4 y aprobar el Test 3 de Ciberseguridad con nota &ge; 8.0.</span>
+                                </div>
+                                <a href="#" onclick="selectArea('tecnicoprofesional'); return false;" class="btn-info-course">
+                                    <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
+                                </a>
+                            </div>
+
+                            <!-- Specialty 4: Cloud & DevOps -->
+                            <div class="specialty-card status-locked" id="spec-card-cloud">
+                                <div class="specialty-header">
+                                    <div class="specialty-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                    <span class="specialty-status-badge badge-locked" id="spec-badge-cloud">Bloqueado</span>
+                                </div>
+                                <h5 class="lbl-translation" data-key="lbl-spec4-title">Cloud, PWA &amp; Automatización</h5>
+                                <p class="lbl-translation" data-key="lbl-spec4-desc">Service Workers offline, despliegue estático, Git/GitHub y compilación de datos en Node.js.</p>
+                                <div class="specialty-challenge">
+                                    <strong class="lbl-translation" data-key="lbl-challenge-label">Desafío del Simulador:</strong> <span class="lbl-translation" data-key="lbl-spec4-challenge">Alcanzar Nivel 5 y aprobar el Test 4 (Simulacro) de cualquier área con nota &ge; 8.0.</span>
+                                </div>
+                                <a href="#" onclick="selectArea('instrumental'); return false;" class="btn-info-course">
+                                    <i class="fa-solid fa-play"></i> <span class="lbl-translation" data-key="lbl-btn-course-info">Practicar Módulo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREEN 9: TECHNICAL ARCHITECTURE OVERVIEW -->
+                <div class="app-screen" id="screen-presencial">
+                    <div class="section-title">
+                        <h3 class="lbl-translation" data-key="lbl-presencial-title">Arquitectura Técnica del Proyecto</h3>
+                        <p class="lbl-translation" data-key="lbl-presencial-subtitle">Stack tecnológico, seguridad y funcionamiento offline implementado en la PWA</p>
+                    </div>
+
+                    <div class="presencial-grid-layout">
+                        <div class="panel-card presencial-contacts-card">
+                            <h3 class="lbl-translation" data-key="lbl-contact-info">Componentes Principales</h3>
+                            <div class="contact-details-list">
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-wifi"></i></div>
+                                    <div class="contact-info">
+                                        <span>PWA &amp; Service Worker (sw.js)</span>
+                                        <p class="contact-text">Caché local de interfaz y estrategia Network-First para <code>data/preguntas.json</code> con modo offline.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-lock"></i></div>
+                                    <div class="contact-info">
+                                        <span>Reglas de Seguridad (Firestore &amp; RTDB)</span>
+                                        <p class="contact-text">Control de acceso por <code>request.auth.uid</code> para alumnos y rol <code>admin</code> para gestión de exámenes.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-database"></i></div>
+                                    <div class="contact-info">
+                                        <span>Capa de Simulación Local</span>
+                                        <p class="contact-text">Emulador de Firebase Auth y persistencia en <code>localStorage</code> para demostraciones sin backend.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-brands fa-node-js"></i></div>
+                                    <div class="contact-info">
+                                        <span>Compilador Node.js</span>
+                                        <p class="contact-text">Script automatizado en <code>scripts/generate_demo_questions.js</code> para validar y generar el banco JSON bilingüe.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card presencial-contacts-card">
+                            <h3><i class="fa-solid fa-code text-gold"></i> <span class="lbl-translation" data-key="lbl-arch-stack-title">Funcionalidades Implementadas</span></h3>
+                            <div class="contact-details-list">
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-language"></i></div>
+                                    <div class="contact-info">
+                                        <span>Internacionalización ES / EN</span>
+                                        <p class="contact-text">Cambio de idioma en tiempo real para toda la interfaz y para las preguntas de los tests.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-trophy"></i></div>
+                                    <div class="contact-info">
+                                        <span>Motor de Gamificación</span>
+                                        <p class="contact-text">Niveles, XP, rangos progresivos, misiones diarias intercambiables, racha semanal e insignias.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-volume-high"></i></div>
+                                    <div class="contact-info">
+                                        <span>Síntesis de Audio Web Audio API</span>
+                                        <p class="contact-text">Efectos de sonido generados por código sin archivos MP3 externos, con botón de silencio.</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                                    <div class="contact-info">
+                                        <span>Autoría del Proyecto</span>
+                                        <p class="contact-text">Desarrollado por Carlos Maciá Flores · Estudiante de 2º ASIR.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- LEVEL UP OVERLAY CELEBRATION MODAL (Full screen overlay) -->
+    <div class="level-up-overlay" id="level-up-modal" style="display: none;">
+        <div class="level-up-card">
+            <div class="animated-circle-glow"></div>
+            <div class="animated-shield">
+                <i class="fa-solid fa-shield-halved star-pulse text-gold"></i>
+            </div>
+            <h2 class="title-ascenso lbl-translation" data-key="lbl-promo-title">¡ASCENSO DE RANGO!</h2>
+            <p class="subtitle-ascenso lbl-translation" data-key="lbl-promo-subtitle">HAS ALCANZADO EL NIVEL DE ELITE</p>
+            
+            <div class="level-showcase">
+                <span class="level-old">3</span>
+                <i class="fa-solid fa-angles-right text-gold"></i>
+                <span class="level-new">4</span>
+            </div>
+ 
+            <div class="promotion-detail">
+                <p class="lbl-translation" data-key="lbl-new-rank-ofic">Nuevo Rango Técnico:</p>
+                <h3 class="text-gold" id="modal-rank-title">Network Specialist</h3>
+                <span class="tip-badge lbl-translation" data-key="lbl-tip-unlocked">Credencial Digital Habilitada</span>
+            </div>
+ 
+            <p class="unlocked-message"><i class="fa-solid fa-unlock-keyhole text-emerald"></i> <span class="lbl-translation" data-key="lbl-unlocks-m3">Nuevos desafíos técnicos disponibles en tu perfil.</span></p>
+ 
+            <!-- Dynamic next step container -->
+            <div class="level-up-course-ad" id="level-up-course-ad">
+                <h4 id="level-up-ad-title">SIGUIENTE OBJETIVO DE ENTRENAMIENTO</h4>
+                <p id="level-up-ad-desc">Continúa superando los módulos de Redes, Linux, Ciberseguridad y Cloud para desbloquear todas las insignias.</p>
+                <div class="level-ad-buttons" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-top: 10px;">
+                    <a href="#" onclick="closeLevelUpModal(); switchTab('test'); return false;" class="btn-level-ad" id="level-up-ad-link">
+                        <i class="fa-solid fa-play"></i> <span id="level-up-ad-btn-text">Ir a los Módulos</span>
+                    </a>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-pulse lbl-translation" data-key="lbl-promo-btn" onclick="closeLevelUpModal()">
+                CONTINUAR ENTRENAMIENTO <i class="fa-solid fa-check"></i>
+            </button>
+        </div>
+    </div>
+ 
+    <!-- CELEBRATION OF HONOR MODAL (Full screen overlay) -->
+    <div class="level-up-overlay" id="honor-modal" style="display: none; z-index: 99999;">
+        <div class="level-up-card honor-card">
+            <div class="animated-circle-glow"></div>
+            
+            <!-- Floating Rotating Medal -->
+            <div class="honor-medal-wrapper">
+                <div class="honor-medal">
+                    <div class="honor-medal-front">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="title-ascenso text-gold star-pulse" id="honor-title">¡CALIFICACIÓN PERFECTA!</h2>
+            <p class="subtitle-ascenso" id="honor-subtitle">HAS LOGRADO LA EXCELENCIA ACADÉMICA</p>
+            
+            <div class="honor-diploma">
+                <div class="diploma-border">
+                    <div class="diploma-header">
+                        <img src="images/logo.svg" class="diploma-logo" alt="Logo">
+                        <h5>CYBERLAB ASIR ACADEMY</h5>
+                    </div>
+                    <div class="diploma-body">
+                        <p class="diploma-text-1">Certificado de Mención de Honor otorgado a:</p>
+                        <h4 id="honor-student-name" class="text-gold">Nombre del Alumno</h4>
+                        <p class="diploma-text-2" id="honor-description">Por completar el Test con una puntuación de 10/10 y demostrar una aptitud técnica impecable.</p>
+                    </div>
+                    <div class="diploma-footer">
+                        <div class="diploma-signature">
+                            <span class="sig-line">Evaluación Automatizada</span>
+                            <span class="sig-title">CyberLab ASIR</span>
+                        </div>
+                        <div class="diploma-stamp">
+                            <i class="fa-solid fa-stamp text-gold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-gold btn-block btn-pulse" onclick="closeHonorModal()">
+                CONTINUAR ENTRENAMIENTO <i class="fa-solid fa-chevron-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+ 
+    <!-- 7-DAY STREAK CELEBRATION MODAL -->
+    <div class="level-up-overlay" id="streak-reward-modal" style="display: none; z-index: 99999;">
+        <div class="level-up-card streak-card" style="border-color: #fbbf24; background: rgba(217, 119, 6, 0.03); box-shadow: 0 0 25px rgba(217, 119, 6, 0.15);">
+            <div class="animated-circle-glow" style="background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, transparent 70%);"></div>
+            
+            <div class="animated-shield" style="background: rgba(217, 119, 6, 0.1); border-color: #fbbf24; color: #fbbf24;">
+                <i class="fa-solid fa-fire star-pulse text-gold"></i>
+            </div>
+            
+            <h2 class="title-ascenso text-gold lbl-translation" data-key="lbl-streak-reward-title">¡CONSTANCIA DE ÉLITE!</h2>
+            <p class="subtitle-ascenso lbl-translation" data-key="lbl-streak-reward-subtitle">HAS COMPLETADO 7 DÍAS SEGUIDOS DE ENTRENAMIENTO</p>
+            
+            <div class="level-showcase" style="margin-top: 15px; margin-bottom: 20px;">
+                <span class="level-new" style="background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #020617; border-color: #fff;"><i class="fa-solid fa-calendar-check"></i> 7</span>
+            </div>
+
+            <div class="level-up-course-ad" style="margin-top: 10px; margin-bottom: 20px; background: rgba(217, 119, 6, 0.08); border-color: rgba(217, 119, 6, 0.4); text-align: left; padding: 14px 18px; border-radius: 12px; border-style: dashed;">
+                <h4 class="lbl-translation" data-key="lbl-streak-course-title" style="color: #fbbf24; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase;">¡CONSTANCIA TÉCNICA!</h4>
+                <p class="lbl-translation" data-key="lbl-streak-course-desc" style="font-size: 0.75rem; color: var(--text-muted, #94a3b8); line-height: 1.4; margin-bottom: 12px;">Has mantenido tu hábito de entrenamiento durante 7 días seguidos. Sigue superando tests para alcanzar el rango máximo.</p>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-pulse lbl-translation" data-key="lbl-streak-btn-close" onclick="closeStreakRewardModal()">
+                SEGUIR ENTRENANDO <i class="fa-solid fa-chevron-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+ 
+    <!-- Confetti Overlay Container -->
+    <div class="confetti-container" id="confetti-container"></div>
+ 
+    <!-- TACTICAL SCANNER LOADING OVERLAY -->
+    <div class="scanner-overlay" id="scanner-overlay" style="display: none;">
+        <div class="scanner-content">
+            <div class="scanner-shield">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="scanner-laser"></div>
+            </div>
+            <h3 id="scanner-title">INICIALIZANDO SIMULADOR</h3>
+            <div class="scanner-progress-track">
+                <div class="scanner-progress-fill" id="scanner-progress-bar"></div>
+            </div>
+            <p id="scanner-subtitle">CONEXIÓN CIFRADA SEGURA</p>
+        </div>
+    </div>
+
+    <!-- Firebase Compat SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <!-- Custom Scripts -->
+    <script src="js/app.js"></script>
+    
+    <!-- Help Center and Honor Modal handlers (bypasses browser caching of JS files) -->
+    <script>
+        function selectHelpTopic(topic) {
+            // Remove active class from all help cards
+            document.querySelectorAll(".help-grid-card").forEach(function(card) {
+                card.classList.remove("active");
+            });
+            
+            // Add active class to selected help card
+            var selectedCard = document.getElementById("help-card-" + topic);
+            if (selectedCard) {
+                selectedCard.classList.add("active");
+            }
+            
+            // Hide all FAQ content blocks
+            document.querySelectorAll(".help-faq-content").forEach(function(content) {
+                content.classList.remove("active");
+            });
+            
+            // Show selected FAQ content block
+            var selectedFAQ = document.getElementById("faq-content-" + topic);
+            if (selectedFAQ) {
+                selectedFAQ.classList.add("active");
+            }
+        }
+        
+        function closeHonorModal() {
+            var modal = document.getElementById("honor-modal");
+            if (modal) modal.style.display = "none";
+        }
+
+        function forceClearCacheAndReload() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for(let registration of registrations) {
+                        registration.unregister();
+                    }
+                });
+            }
+            if (window.caches) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            const overlay = document.createElement('div');
+            overlay.style.position = 'fixed';
+            overlay.style.top = '0';
+            overlay.style.left = '0';
+            overlay.style.width = '100%';
+            overlay.style.height = '100%';
+            overlay.style.backgroundColor = 'rgba(0,0,0,0.95)';
+            overlay.style.color = '#fbbf24';
+            overlay.style.display = 'flex';
+            overlay.style.flexDirection = 'column';
+            overlay.style.alignItems = 'center';
+            overlay.style.justifyContent = 'center';
+            overlay.style.zIndex = '99999';
+            overlay.style.fontFamily = 'monospace';
+            overlay.style.textAlign = 'center';
+            overlay.style.padding = '20px';
+            overlay.innerHTML = `
+                <div style="font-size: 2.5rem; margin-bottom: 20px;">🔄</div>
+                <div style="font-size: 1.2rem; font-weight: bold; letter-spacing: 2px;">REINICIANDO APLICACIÓN / REBOOTING APP</div>
+                <div style="margin-top: 10px; color: #a1a1aa; font-size: 0.9rem;">Limpiando caché del Service Worker...</div>
+            `;
+            document.body.appendChild(overlay);
+            
+            setTimeout(() => {
+                window.location.reload(true);
+            }, 1000);
+        }
+
+        // Register Service Worker for PWA offline capabilities with automatic update reload
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => {
+                        console.log('Service Worker registered with scope:', reg.scope);
+                        // If service worker updates, check for state change to activated
+                        reg.addEventListener('updatefound', () => {
+                            const newWorker = reg.installing;
+                            if (newWorker) {
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'activated') {
+                                        console.log('New Service Worker activated, reloading page...');
+                                        window.location.reload();
+                                    }
+                                });
+                            }
+                        });
+                    })
+                    .catch(err => console.error('Service Worker registration failed:', err));
+            });
+
+            // Reload page once when the active service worker changes (new controller takes over)
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!refreshing) {
+                    refreshing = true;
+                    console.log('Service Worker controller changed, reloading...');
+                    window.location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

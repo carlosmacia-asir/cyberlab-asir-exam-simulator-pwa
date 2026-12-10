@@ -1,0 +1,450 @@
+{
+  "juridica": [
+    {
+      "q": "¿En qué capa del modelo OSI opera un router principalmente?",
+      "q_en": "At which layer of the OSI model does a router primarily operate?",
+      "a": "Capa 2 (Enlace de datos)", "a_en": "Layer 2 (Data Link)",
+      "b": "Capa 3 (Red)", "b_en": "Layer 3 (Network)",
+      "c": "Capa 4 (Transporte)", "c_en": "Layer 4 (Transport)",
+      "d": "Capa 7 (Aplicación)", "d_en": "Layer 7 (Application)",
+      "correct": "B",
+      "exp": "Los routers toman decisiones de reenvío analizando direcciones IP lógicas en la Capa 3 (Red).",
+      "exp_en": "Routers make forwarding decisions by inspecting logical IP addresses at Layer 3 (Network)."
+    },
+    {
+      "q": "¿Qué puerto TCP utiliza por defecto el protocolo HTTPS?",
+      "q_en": "Which TCP port does the HTTPS protocol use by default?",
+      "a": "22", "a_en": "22",
+      "b": "80", "b_en": "80",
+      "c": "443", "c_en": "443",
+      "d": "3389", "d_en": "3389",
+      "correct": "C",
+      "exp": "HTTPS cifra el tráfico HTTP mediante TLS/SSL utilizando el puerto TCP 443 por defecto.",
+      "exp_en": "HTTPS encrypts HTTP traffic with TLS/SSL using TCP port 443 by default."
+    },
+    {
+      "q": "¿Cuál es la máscara de subred equivalente al prefijo /26 en IPv4?",
+      "q_en": "What is the subnet mask equivalent to the /26 prefix in IPv4?",
+      "a": "255.255.255.128", "a_en": "255.255.255.128",
+      "b": "255.255.255.192", "b_en": "255.255.255.192",
+      "c": "255.255.255.224", "c_en": "255.255.255.224",
+      "d": "255.255.255.240", "d_en": "255.255.255.240",
+      "correct": "B",
+      "exp": "Un prefijo /26 dedica 26 bits a red y 6 a host, por lo que el último octeto es 11000000 = 192.",
+      "exp_en": "A /26 prefix assigns 26 bits to the network and 6 to hosts, making the last octet 11000000 = 192."
+    },
+    {
+      "q": "¿Qué protocolo asigna direcciones IP dinámicas a los equipos de una red?",
+      "q_en": "Which protocol dynamically assigns IP addresses to devices on a network?",
+      "a": "DNS", "a_en": "DNS",
+      "b": "ARP", "b_en": "ARP",
+      "c": "DHCP", "c_en": "DHCP",
+      "d": "ICMP", "d_en": "ICMP",
+      "correct": "C",
+      "exp": "DHCP (Dynamic Host Configuration Protocol) automatiza la entrega de IP, máscara, puerta de enlace y DNS.",
+      "exp_en": "DHCP (Dynamic Host Configuration Protocol) automates IP, netmask, gateway, and DNS assignment."
+    },
+    {
+      "q": "¿Para qué sirve el protocolo ARP en una red local Ethernet?",
+      "q_en": "What is the purpose of the ARP protocol in a local Ethernet network?",
+      "a": "Traducir nombres de dominio a IP", "a_en": "Translate domain names to IPs",
+      "b": "Resolver una dirección IPv4 a su dirección MAC", "b_en": "Resolve an IPv4 address to its MAC address",
+      "c": "Cifrar paquetes UDP", "c_en": "Encrypt UDP packets",
+      "d": "Medir la latencia entre saltos", "d_en": "Measure hop latency",
+      "correct": "B",
+      "exp": "ARP descubre la dirección física (MAC) asociada a una IPv4 dentro del mismo segmento de red.",
+      "exp_en": "ARP discovers the physical (MAC) address associated with an IPv4 address on the same LAN segment."
+    },
+    {
+      "q": "¿Qué registro DNS asocia un nombre de host directamente con una dirección IPv4?",
+      "q_en": "Which DNS record maps a hostname directly to an IPv4 address?",
+      "a": "MX", "a_en": "MX",
+      "b": "CNAME", "b_en": "CNAME",
+      "c": "A", "c_en": "A",
+      "d": "PTR", "d_en": "PTR",
+      "correct": "C",
+      "exp": "El registro A apunta un dominio a una dirección IPv4 (AAAA para IPv6).",
+      "exp_en": "An A record points a domain name to an IPv4 address (AAAA is used for IPv6)."
+    },
+    {
+      "q": "¿Qué característica diferencia a UDP frente a TCP?",
+      "q_en": "What characteristic distinguishes UDP from TCP?",
+      "a": "UDP garantiza la entrega ordenada", "a_en": "UDP guarantees ordered delivery",
+      "b": "UDP es no orientado a conexión y tiene menor sobrecarga", "b_en": "UDP is connectionless and has lower overhead",
+      "c": "UDP realiza handshake de tres vías", "c_en": "UDP performs a three-way handshake",
+      "d": "UDP solo funciona en IPv6", "d_en": "UDP only works over IPv6",
+      "correct": "B",
+      "exp": "UDP envía datagramas sin establecer sesión previa ni retransmisiones, ideal para DNS o streaming.",
+      "exp_en": "UDP sends datagrams without a handshake or retransmissions, ideal for DNS or live streaming."
+    },
+    {
+      "q": "¿Qué tecnología permite segmentar lógicamente una red en un mismo switch físico?",
+      "q_en": "Which technology logically segments a network within the same physical switch?",
+      "a": "NAT", "a_en": "NAT",
+      "b": "VLAN (IEEE 802.1Q)", "b_en": "VLAN (IEEE 802.1Q)",
+      "c": "SNMP", "c_en": "SNMP",
+      "d": "BGP", "d_en": "BGP",
+      "correct": "B",
+      "exp": "Las VLAN (802.1Q) aíslan dominios de broadcast lógicos sobre la misma infraestructura física.",
+      "exp_en": "VLANs (802.1Q) isolate logical broadcast domains over shared physical switch hardware."
+    },
+    {
+      "q": "¿Qué código de estado HTTP indica una redirección permanente?",
+      "q_en": "Which HTTP status code indicates a permanent redirect?",
+      "a": "200", "a_en": "200",
+      "b": "301", "b_en": "301",
+      "c": "403", "c_en": "403",
+      "d": "502", "d_en": "502",
+      "correct": "B",
+      "exp": "El código 301 Moved Permanently indica a navegadores y buscadores que la URL cambió de forma definitiva.",
+      "exp_en": "HTTP 301 Moved Permanently informs browsers and search engines that a URL has permanently moved."
+    },
+    {
+      "q": "¿Qué comando muestra la tabla de sockets y puertos a la escucha en sistemas Linux modernos?",
+      "q_en": "Which command displays active sockets and listening ports in modern Linux systems?",
+      "a": "cat /etc/passwd", "a_en": "cat /etc/passwd",
+      "b": "ss -tulnp", "b_en": "ss -tulnp",
+      "c": "chmod 755", "c_en": "chmod 755",
+      "d": "df -h", "d_en": "df -h",
+      "correct": "B",
+      "exp": "El comando ss (Socket Statistics) sustituye al antiguo netstat para inspeccionar puertos TCP/UDP.",
+      "exp_en": "The ss (Socket Statistics) command replaces legacy netstat to inspect TCP/UDP sockets."
+    }
+  ],
+  "socioprofesional": [
+    {
+      "q": "¿Qué comando en Linux muestra los permisos de archivos y carpetas en formato largo?",
+      "q_en": "Which Linux command displays file and directory permissions in long format?",
+      "a": "ls -la", "a_en": "ls -la",
+      "b": "pwd", "b_en": "pwd",
+      "c": "whoami", "c_en": "whoami",
+      "d": "mkdir -p", "d_en": "mkdir -p",
+      "correct": "A",
+      "exp": "ls -la lista todos los archivos (incluidos ocultos) junto con permisos, propietario, grupo y tamaño.",
+      "exp_en": "ls -la lists all files (including hidden ones) along with permissions, owner, group, and size."
+    },
+    {
+      "q": "¿Qué permisos octales equivalen a rwxr-xr--?",
+      "q_en": "What octal permissions correspond to rwxr-xr--?",
+      "a": "644", "a_en": "644",
+      "b": "754", "b_en": "754",
+      "c": "755", "c_en": "755",
+      "d": "777", "d_en": "777",
+      "correct": "B",
+      "exp": "rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, r-- = 4+0+0 = 4 -> 754.",
+      "exp_en": "rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, r-- = 4+0+0 = 4 -> 754."
+    },
+    {
+      "q": "¿Qué comando gestiona servicios en distribuciones Linux basadas en systemd?",
+      "q_en": "Which command manages services in systemd-based Linux distributions?",
+      "a": "systemctl", "a_en": "systemctl",
+      "b": "fdisk", "b_en": "fdisk",
+      "c": "iptables", "c_en": "iptables",
+      "d": "tar", "d_en": "tar",
+      "correct": "A",
+      "exp": "systemctl permite iniciar, detener, habilitar al arranque y consultar el estado de unidades de systemd.",
+      "exp_en": "systemctl starts, stops, enables at boot, and checks status of systemd units."
+    },
+    {
+      "q": "¿Dónde se almacenan las contraseñas cifradas de los usuarios locales en Linux?",
+      "q_en": "Where are hashed local user passwords stored in Linux?",
+      "a": "/etc/passwd", "a_en": "/etc/passwd",
+      "b": "/etc/shadow", "b_en": "/etc/shadow",
+      "c": "/var/log/syslog", "c_en": "/var/log/syslog",
+      "d": "/etc/hosts", "d_en": "/etc/hosts",
+      "correct": "B",
+      "exp": "/etc/shadow guarda los hashes de contraseñas y políticas de caducidad con lectura restringida a root.",
+      "exp_en": "/etc/shadow stores password hashes and aging policies with read access restricted to root."
+    },
+    {
+      "q": "¿Qué cmdlet de PowerShell permite filtrar objetos según una condición?",
+      "q_en": "Which PowerShell cmdlet filters objects based on a condition?",
+      "a": "Select-String", "a_en": "Select-String",
+      "b": "Where-Object", "b_en": "Where-Object",
+      "c": "Get-ChildItem", "c_en": "Get-ChildItem",
+      "d": "New-Item", "d_en": "New-Item",
+      "correct": "B",
+      "exp": "Where-Object evalúa cada objeto que llega por el pipeline y deja pasar solo los que cumplen el criterio.",
+      "exp_en": "Where-Object evaluates each object in the pipeline and passes only those matching the condition."
+    },
+    {
+      "q": "¿Qué herramienta configura las tareas programadas periódicas de un usuario en Linux?",
+      "q_en": "Which utility configures user scheduled tasks in Linux?",
+      "a": "crontab", "a_en": "crontab",
+      "b": "fstab", "b_en": "fstab",
+      "c": "resolv.conf", "c_en": "resolv.conf",
+      "d": "grub.cfg", "d_en": "grub.cfg",
+      "correct": "A",
+      "exp": "crontab -e edita la tabla de tareas periódicas ejecutadas por el demonio cron.",
+      "exp_en": "crontab -e edits the periodic job schedule executed by the cron daemon."
+    },
+    {
+      "q": "¿Qué comando muestra el espacio libre y usado de los sistemas de archivos montados?",
+      "q_en": "Which command shows used and available disk space on mounted filesystems?",
+      "a": "free -m", "a_en": "free -m",
+      "b": "df -h", "b_en": "df -h",
+      "c": "uname -a", "c_en": "uname -a",
+      "d": "top", "d_en": "top",
+      "correct": "B",
+      "exp": "df -h (disk free, human-readable) muestra el uso de cada partición o volumen montado.",
+      "exp_en": "df -h (disk free, human-readable) reports disk usage for each mounted filesystem."
+    },
+    {
+      "q": "¿Qué servicio de Windows Server centraliza la autenticación de usuarios y equipos en un dominio?",
+      "q_en": "Which Windows Server service centralizes user and computer authentication in a domain?",
+      "a": "IIS", "a_en": "IIS",
+      "b": "Active Directory Domain Services (AD DS)", "b_en": "Active Directory Domain Services (AD DS)",
+      "c": "WSUS", "c_en": "WSUS",
+      "d": "BitLocker", "d_en": "BitLocker",
+      "correct": "B",
+      "exp": "AD DS gestiona identidades, políticas de grupo (GPO) y autenticación Kerberos en redes corporativas.",
+      "exp_en": "AD DS manages identities, Group Policies (GPOs), and Kerberos authentication in enterprise networks."
+    },
+    {
+      "q": "¿Qué significa el código de salida 0 tras ejecutar un comando o script en Linux/PowerShell?",
+      "q_en": "What does exit code 0 indicate after running a command or script?",
+      "a": "Error de permisos", "a_en": "Permission error",
+      "b": "Ejecución finalizada correctamente sin errores", "b_en": "Execution completed successfully with no errors",
+      "c": "Proceso detenido en segundo plano", "c_en": "Process paused in background",
+      "d": "Comando no encontrado", "d_en": "Command not found",
+      "correct": "B",
+      "exp": "Por convención POSIX y Windows, el código de retorno 0 significa éxito; cualquier otro valor indica error.",
+      "exp_en": "By POSIX and Windows convention, exit code 0 signals success while non-zero values indicate an error."
+    },
+    {
+      "q": "¿Qué archivo en Linux define los puntos de montaje automáticos al arrancar?",
+      "q_en": "Which file in Linux defines filesystems mounted automatically at boot?",
+      "a": "/etc/fstab", "a_en": "/etc/fstab",
+      "b": "/etc/passwd", "b_en": "/etc/passwd",
+      "c": "/etc/ssh/sshd_config", "c_en": "/etc/ssh/sshd_config",
+      "d": "/etc/resolv.conf", "d_en": "/etc/resolv.conf",
+      "correct": "A",
+      "exp": "/etc/fstab lista dispositivos/UUIDs, puntos de montaje, sistema de archivos y opciones de arranque.",
+      "exp_en": "/etc/fstab maps block devices/UUIDs to mount points, filesystem types, and boot options."
+    }
+  ],
+  "tecnicoprofesional": [
+    {
+      "q": "¿Cuáles son los tres pilares fundamentales de la tríada de la seguridad de la información (CIA)?",
+      "q_en": "What are the three core pillars of the information security CIA triad?",
+      "a": "Velocidad, Coste y Escalabilidad", "a_en": "Speed, Cost, and Scalability",
+      "b": "Confidencialidad, Integridad y Disponibilidad", "b_en": "Confidentiality, Integrity, and Availability",
+      "c": "Cifrado, Firewall y Antivirus", "c_en": "Encryption, Firewall, and Antivirus",
+      "d": "Autenticación, Proxy y VPN", "d_en": "Authentication, Proxy, and VPN",
+      "correct": "B",
+      "exp": "La tríada CIA garantiza que la información sea accesible solo a autorizados, íntegra y disponible cuando se necesite.",
+      "exp_en": "The CIA triad ensures data remains confidential, unaltered (integrity), and accessible (availability)."
+    },
+    {
+      "q": "¿Qué principio de seguridad establece dar a cada usuario solo los permisos mínimos necesarios?",
+      "q_en": "Which security principle grants users only the minimum permissions required for their tasks?",
+      "a": "Seguridad por oscuridad", "a_en": "Security through obscurity",
+      "b": "Principio de mínimo privilegio", "b_en": "Principle of least privilege",
+      "c": "Redundancia activa", "c_en": "Active redundancy",
+      "d": "Confianza implícita", "d_en": "Implicit trust",
+      "correct": "B",
+      "exp": "El mínimo privilegio limita el impacto potencial si una cuenta o servicio resulta comprometido.",
+      "exp_en": "Least privilege limits the blast radius if an account or service is compromised."
+    },
+    {
+      "q": "¿Qué función cumple una regla como allow write: if request.auth.uid == userId en Firestore?",
+      "q_en": "What does a rule like allow write: if request.auth.uid == userId enforce in Firestore?",
+      "a": "Permite acceso público anónimo", "a_en": "Allows anonymous public access",
+      "b": "Restringe la escritura para que cada usuario autenticado solo modifique su propio documento", "b_en": "Restricts writes so authenticated users can only modify their own document",
+      "c": "Desactiva el cifrado TLS", "c_en": "Disables TLS encryption",
+      "d": "Copia la base de datos en caché", "d_en": "Caches the database locally",
+      "correct": "B",
+      "exp": "Las reglas de seguridad validan la identidad del token en el servidor antes de autorizar lecturas o escrituras.",
+      "exp_en": "Security rules validate the server-side auth token UID before permitting reads or writes."
+    },
+    {
+      "q": "¿Qué técnica protege las contraseñas en base de datos evitando que dos iguales generen el mismo hash?",
+      "q_en": "Which technique protects stored passwords so identical passwords do not produce the same hash?",
+      "a": "Codificación Base64", "a_en": "Base64 encoding",
+      "b": "Uso de Salt aleatorio con funciones lentas (bcrypt/Argon2)", "b_en": "Random Salting with slow key-derivation functions (bcrypt/Argon2)",
+      "c": "Compresión ZIP", "c_en": "ZIP compression",
+      "d": "Validación en cliente", "d_en": "Client-side validation",
+      "correct": "B",
+      "exp": "Un salt único por usuario neutraliza tablas rainbow y los hashes lentos frenan ataques de fuerza bruta.",
+      "exp_en": "A unique per-user salt defeats rainbow tables and slow KDFs resist brute-force cracking."
+    },
+    {
+      "q": "¿Qué ataque consiste en inyectar código JavaScript malicioso que se ejecuta en el navegador de la víctima?",
+      "q_en": "Which attack injects malicious JavaScript that executes in the victim's browser?",
+      "a": "Cross-Site Scripting (XSS)", "a_en": "Cross-Site Scripting (XSS)",
+      "b": "ARP Spoofing", "b_en": "ARP Spoofing",
+      "c": "SYN Flood", "c_en": "SYN Flood",
+      "d": "Buffer Overflow", "d_en": "Buffer Overflow",
+      "correct": "A",
+      "exp": "XSS ocurre cuando datos no saneados se insertan en el DOM; se mitiga escapando salidas (ej. textContent) y usando CSP.",
+      "exp_en": "XSS occurs when untrusted input is rendered as executable HTML/JS; mitigated by safe DOM APIs and CSP."
+    },
+    {
+      "q": "¿Para qué sirve la autenticación multifactor (MFA / 2FA)?",
+      "q_en": "What is the purpose of Multi-Factor Authentication (MFA / 2FA)?",
+      "a": "Acelerar la descarga de archivos", "a_en": "Speed up file downloads",
+      "b": "Exigir al menos dos evidencias independientes de identidad antes de conceder acceso", "b_en": "Require at least two independent identity factors before granting access",
+      "c": "Sustituir al cortafuegos perimetral", "c_en": "Replace the perimeter firewall",
+      "d": "Comprimir certificados SSL", "d_en": "Compress SSL certificates",
+      "correct": "B",
+      "exp": "Combina algo que sabes (contraseña), algo que tienes (token/app) o algo que eres (biometría).",
+      "exp_en": "Combines something you know (password), something you have (token/device), or something you are."
+    },
+    {
+      "q": "¿Qué es una DMZ (Zona Desmilitarizada) en arquitectura de redes?",
+      "q_en": "What is a DMZ (Demilitarized Zone) in network architecture?",
+      "a": "Una subred aislada que aloja servicios expuestos a Internet sin acceso directo a la LAN interna", "a_en": "An isolated subnet hosting Internet-facing services separated from the internal LAN",
+      "b": "Un cable de fibra óptica sin cifrar", "b_en": "An unencrypted fiber cable",
+      "c": "Un protocolo de copias de seguridad", "c_en": "A backup protocol",
+      "d": "Un tipo de malware residente", "d_en": "A resident malware type",
+      "correct": "A",
+      "exp": "La DMZ añade una capa de aislamiento entre Internet y la red corporativa interna para servidores web o correo.",
+      "exp_en": "A DMZ isolates public-facing servers (web/mail) from the internal corporate network."
+    },
+    {
+      "q": "¿Qué recomienda la regla de copias de seguridad 3-2-1?",
+      "q_en": "What does the 3-2-1 backup strategy recommend?",
+      "a": "3 copias, en 2 soportes distintos, con 1 copia fuera de las instalaciones (off-site)", "a_en": "3 copies, on 2 different media types, with 1 copy stored off-site",
+      "b": "3 contraseñas cada 2 semanas y 1 administrador", "b_en": "3 passwords every 2 weeks and 1 admin",
+      "c": "3 firewalls en 2 routers y 1 switch", "c_en": "3 firewalls on 2 routers and 1 switch",
+      "d": "Reiniciar servidores cada 3 días", "d_en": "Reboot servers every 3 days",
+      "correct": "A",
+      "exp": "La estrategia 3-2-1 protege frente a fallos de disco, incendios y ataques de ransomware.",
+      "exp_en": "The 3-2-1 rule protects against hardware failure, physical disasters, and ransomware."
+    },
+    {
+      "q": "¿Qué método de autenticación SSH es más seguro que usar contraseñas?",
+      "q_en": "Which SSH authentication method is more secure than passwords?",
+      "a": "Telnet sin cifrado", "a_en": "Unencrypted Telnet",
+      "b": "Par de claves asimétricas (pública/privada) con frase de paso", "b_en": "Asymmetric key pair (public/private) protected by a passphrase",
+      "c": "Puerto 21 abierto", "c_en": "Open port 21",
+      "d": "Acceso como root sin clave", "d_en": "Passwordless root login",
+      "correct": "B",
+      "exp": "Las claves SSH (Ed25519/RSA) evitan ataques de diccionario y fuerza bruta sobre contraseñas.",
+      "exp_en": "SSH key pairs (Ed25519/RSA) eliminate password guessing and brute-force attacks."
+    },
+    {
+      "q": "¿Qué archivo estándar indica a los buscadores qué rutas no deben rastrear en un sitio web?",
+      "q_en": "Which standard file tells web crawlers which paths should not be indexed on a website?",
+      "a": "manifest.json", "a_en": "manifest.json",
+      "b": "robots.txt", "b_en": "robots.txt",
+      "c": ".gitignore", "c_en": ".gitignore",
+      "d": "package.json", "d_en": "package.json",
+      "correct": "B",
+      "exp": "robots.txt define directivas de rastreo para bots, aunque nunca sustituye a un control de acceso real.",
+      "exp_en": "robots.txt provides crawler directives for bots, though it is never a substitute for real access control."
+    }
+  ],
+  "instrumental": [
+    {
+      "q": "¿Qué dos archivos son esenciales para que una web funcione como PWA instalable y con caché offline?",
+      "q_en": "Which two files are essential for a web app to work as an installable offline PWA?",
+      "a": "robots.txt y sitemap.xml", "a_en": "robots.txt and sitemap.xml",
+      "b": "manifest.json y Service Worker (sw.js)", "b_en": "manifest.json and Service Worker (sw.js)",
+      "c": "config.php y .htaccess", "c_en": "config.php and .htaccess",
+      "d": "Dockerfile y Makefile", "d_en": "Dockerfile and Makefile",
+      "correct": "B",
+      "exp": "manifest.json aporta los metadatos de instalación y el Service Worker intercepta peticiones para servir caché offline.",
+      "exp_en": "manifest.json defines install metadata while the Service Worker intercepts network requests for offline caching."
+    },
+    {
+      "q": "¿En qué consiste la estrategia de caché Network-First en un Service Worker?",
+      "q_en": "How does a Network-First caching strategy work in a Service Worker?",
+      "a": "Intenta obtener primero el recurso actualizado de la red y usa la caché solo si falla o no hay conexión", "a_en": "Tries fetching fresh data from the network first, falling back to cache when offline",
+      "b": "Bloquea todas las peticiones de red", "b_en": "Blocks all network requests",
+      "c": "Borra localStorage en cada recarga", "c_en": "Clears localStorage on every reload",
+      "d": "Solo funciona en localhost", "d_en": "Only works on localhost",
+      "correct": "A",
+      "exp": "Es ideal para datos cambiantes como bases de preguntas en JSON, manteniendo soporte offline cuando cae la red.",
+      "exp_en": "Ideal for dynamic JSON datasets: serves fresh data online and falls back to cached data offline."
+    },
+    {
+      "q": "¿Para qué sirve el archivo _redirects en despliegues estáticos de Netlify?",
+      "q_en": "What is the _redirects file used for in Netlify static deployments?",
+      "a": "Compilar código TypeScript", "a_en": "Compile TypeScript code",
+      "b": "Definir reglas de redirección HTTP (como 301) y reescrituras de rutas", "b_en": "Define HTTP redirect rules (like 301) and URL rewrites",
+      "c": "Almacenar contraseñas de usuarios", "c_en": "Store user passwords",
+      "d": "Instalar dependencias npm", "d_en": "Install npm dependencies",
+      "correct": "B",
+      "exp": "Permite migrar URLs antiguas con estado 301 para no perder posicionamiento ni romper enlaces externos.",
+      "exp_en": "Allows migrating legacy URLs with 301 redirects to preserve SEO and avoid broken links."
+    },
+    {
+      "q": "¿Qué función cumple el archivo .gitignore en un repositorio Git?",
+      "q_en": "What is the purpose of a .gitignore file in a Git repository?",
+      "a": "Cifrar los commits", "a_en": "Encrypt commits",
+      "b": "Indicar a Git qué archivos o carpetas (como node_modules o .env) no debe rastrear ni subir", "b_en": "Tell Git which files or folders (such as node_modules or .env) to exclude from tracking",
+      "c": "Ejecutar pruebas unitarias", "c_en": "Run unit tests",
+      "d": "Cambiar la rama por defecto", "d_en": "Change the default branch",
+      "correct": "B",
+      "exp": "Evita subir dependencias pesadas, archivos temporales o credenciales sensibles al repositorio remoto.",
+      "exp_en": "Prevents committing heavy dependencies, temporary artifacts, or sensitive credentials."
+    },
+    {
+      "q": "¿Qué comando de Git guarda los cambios preparados en el historial local con un mensaje?",
+      "q_en": "Which Git command records staged changes into the local repository history with a message?",
+      "a": "git status", "a_en": "git status",
+      "b": "git commit -m \"mensaje\"", "b_en": "git commit -m \"message\"",
+      "c": "git clone", "c_en": "git clone",
+      "d": "git branch", "d_en": "git branch",
+      "correct": "B",
+      "exp": "Tras añadir archivos con git add, git commit crea una instantánea confirmada en la rama actual.",
+      "exp_en": "After staging files with git add, git commit saves a snapshot to the current branch history."
+    },
+    {
+      "q": "¿Qué ventaja ofrece usar Node.js para scripts de compilación de datos como generar preguntas.json?",
+      "q_en": "What advantage does Node.js offer for data build scripts like generating preguntas.json?",
+      "a": "Permite procesar archivos, validar esquemas y automatizar tareas repetitivas en JavaScript fuera del navegador", "a_en": "Enables file processing, schema validation, and automation in JavaScript outside the browser",
+      "b": "Sustituye al sistema operativo", "b_en": "Replaces the operating system",
+      "c": "Solo sirve para diseñar CSS", "c_en": "Only works for styling CSS",
+      "d": "Requiere compilar en C++ manualmente", "d_en": "Requires manual C++ compilation",
+      "correct": "A",
+      "exp": "Automatizar la generación del JSON reduce errores humanos de sintaxis y facilita escalar el contenido.",
+      "exp_en": "Automating JSON generation eliminates manual syntax errors and simplifies scaling datasets."
+    },
+    {
+      "q": "¿Qué servicio de GitHub permite publicar gratis sitios web estáticos directamente desde un repositorio?",
+      "q_en": "Which GitHub feature publishes static websites for free directly from a repository?",
+      "a": "GitHub Issues", "a_en": "GitHub Issues",
+      "b": "GitHub Pages", "b_en": "GitHub Pages",
+      "c": "GitHub Gist", "c_en": "GitHub Gist",
+      "d": "GitHub Sponsors", "d_en": "GitHub Sponsors",
+      "correct": "B",
+      "exp": "GitHub Pages sirve archivos HTML/CSS/JS con certificado HTTPS automático desde una rama del repositorio.",
+      "exp_en": "GitHub Pages serves static HTML/CSS/JS sites over HTTPS directly from a repository branch."
+    },
+    {
+      "q": "¿Qué API del navegador utiliza esta app para guardar el progreso en Modo Simulación sin backend?",
+      "q_en": "Which browser API does this app use to persist progress in Simulation Mode without a backend?",
+      "a": "WebGL", "a_en": "WebGL",
+      "b": "localStorage", "b_en": "localStorage",
+      "c": "WebRTC", "c_en": "WebRTC",
+      "d": "WebUSB", "d_en": "WebUSB",
+      "correct": "B",
+      "exp": "localStorage almacena pares clave-valor persistentes en el navegador del usuario entre sesiones.",
+      "exp_en": "localStorage persists key-value state in the user's browser across page reloads."
+    },
+    {
+      "q": "¿Qué formato ligero de intercambio de datos usa la base de preguntas del simulador?",
+      "q_en": "Which lightweight data-interchange format does the simulator's question bank use?",
+      "a": "YAML binario", "a_en": "Binary YAML",
+      "b": "JSON (JavaScript Object Notation)", "b_en": "JSON (JavaScript Object Notation)",
+      "c": "DOCX", "c_en": "DOCX",
+      "d": "BMP", "d_en": "BMP",
+      "correct": "B",
+      "exp": "JSON es nativo en JavaScript, legible por humanos y fácil de servir desde caché o CDN.",
+      "exp_en": "JSON is native to JavaScript, human-readable, and easy to cache or serve statically."
+    },
+    {
+      "q": "¿Qué función cumple firebase.json en un proyecto desplegado con Firebase Hosting?",
+      "q_en": "What is the role of firebase.json in a Firebase Hosting project?",
+      "a": "Define el directorio público, archivos ignorados, cabeceras HTTP (ej. Cache-Control) y rewrites SPA", "a_en": "Defines the public directory, ignored files, HTTP headers (e.g. Cache-Control), and SPA rewrites",
+      "b": "Guarda las contraseñas de los alumnos", "b_en": "Stores student passwords",
+      "c": "Sustituye a CSS3", "c_en": "Replaces CSS3",
+      "d": "Es una imagen de Docker", "d_en": "It is a Docker image",
+      "correct": "A",
+      "exp": "Configura cómo Firebase Hosting sirve los archivos, evitando por ejemplo que el navegador cachee en exceso sw.js.",
+      "exp_en": "Configures Firebase Hosting behavior, such as setting no-cache headers on sw.js."
+    }
+  ]
+}
