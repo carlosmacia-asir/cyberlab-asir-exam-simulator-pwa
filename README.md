@@ -4,7 +4,7 @@
 
 **Demo Interactiva (GitHub Pages):** https://carlosmacia-asir.github.io/cyberlab-asir-exam-simulator-pwa/
 
-> **Contexto del proyecto:** Esta aplicación estuvo enfocada originalmente en una **empresa de formación y servicios de seguridad privada**, diseñada para ayudar a sus alumnos a preparar exámenes oficiales. Para este repositorio público de portfolio, se ha **adaptado el contenido eliminando por completo marcas, datos internos, credenciales y el temario privado de la empresa**, sustituyéndolo por un banco de preguntas de ejemplo orientado a **ASIR (Sistemas, Redes y Ciberseguridad)** y activando el modo de simulación local.
+> **Contexto del proyecto:** Desarrollé esta aplicación originalmente durante mis prácticas de 1º de ASIR para una **empresa de formación y servicios de seguridad privada**, pensada para ayudar a sus alumnos a preparar exámenes oficiales. Para este repositorio público de mi portfolio **he adaptado el contenido eliminando por completo marcas, datos internos, credenciales y el temario privado de la empresa**, sustituyéndolo por un banco de preguntas de ejemplo orientado a **ASIR (Sistemas, Redes y Ciberseguridad)** y activando el modo de simulación local.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -65,9 +65,9 @@
 
 ---
 
-## Cómo Probarlo en Local o en GitHub Pages
+## Cómo Probarlo
 
-1. **En GitHub Pages:** Activa `Settings -> Pages -> Deploy from a branch (main)` y accede directamente a la app en **Modo Demo** pulsando **"Acceso Rápido (Modo Demo)"**.
+1. **Online (GitHub Pages):** Entra directamente en https://carlosmacia-asir.github.io/cyberlab-asir-exam-simulator-pwa/ y pulsa **"Acceso Rápido (Modo Demo)"**.
 2. **En Local:** Sirve la carpeta con cualquier servidor estático HTTP (por ejemplo `npx serve .` o Live Server) para que el navegador cargue `data/preguntas.json` y registre el Service Worker.
 3. **Recompilar preguntas demo (opcional, requiere Node.js):**
    ```bash
